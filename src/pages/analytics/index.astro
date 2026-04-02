@@ -1,0 +1,10 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { AnalyticsHub } from '../../components/AnalyticsHub';
+---
+
+<DashboardLayout title="Operational Analytics Hub">
+  <div class="relative min-h-screen">
+    <AnalyticsHub client:load />
+  </div>
+</DashboardLayout>
