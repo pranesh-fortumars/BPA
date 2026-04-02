@@ -1,7 +1,7 @@
 <!-- @component
 A counter written with Svelte (v4 compatible)
 -->
-<script lang="ts">
+<script>
 	let count = 0;
 
 	function add() {
