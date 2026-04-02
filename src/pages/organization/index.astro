@@ -1,0 +1,100 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { motion } from 'framer-motion';
+import { Users, UserPlus, Shield, Globe, Search, MoreVertical } from 'lucide-react';
+---
+
+<DashboardLayout title="Organization Management">
+  <div class="space-y-8">
+    <div class="flex justify-between items-end">
+        <div>
+            <h1 class="text-3xl font-black text-white uppercase tracking-tighter">Organization Hub</h1>
+            <p class="text-slate-500">Manage structure, roles, and enterprise governance</p>
+        </div>
+        <button class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-indigo-600/20 transition-all">
+            <UserPlus size={18} /> Invite Member
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+            { label: 'Total Members', value: '1,248', icon: Users, color: 'text-indigo-400' },
+            { label: 'Active Sessions', value: '412', icon: Globe, color: 'text-emerald-400' },
+            { label: 'Admin Roles', value: '24', icon: Shield, color: 'text-amber-400' },
+        ].map(stat => (
+            <div class="bg-slate-900/50 border border-slate-800 p-6 rounded-2xl">
+                <div class="flex items-center gap-4">
+                    <div class={`p-3 rounded-xl bg-slate-950 border border-slate-800 ${stat.color}`}>
+                        <stat.icon size={24} />
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest">{stat.label}</p>
+                        <p class="text-2xl font-bold text-white">{stat.value}</p>
+                    </div>
+                </div>
+            </div>
+        ))}
+    </div>
+
+    <div class="bg-slate-900/50 border border-slate-800 rounded-3xl overflow-hidden">
+        <div class="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-950/30">
+            <div class="relative">
+                <Search class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+                <input type="text" placeholder="Filter members..." class="pl-10 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500/50 w-64" />
+            </div>
+            <div class="flex gap-2">
+                <button class="px-4 py-2 bg-slate-800 text-slate-300 rounded-lg text-xs font-bold border border-slate-700">All Departments</button>
+                <button class="px-4 py-2 bg-slate-800 text-slate-300 rounded-lg text-xs font-bold border border-slate-700">Last Active</button>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-800">
+                        <th class="px-8 py-4">Identity</th>
+                        <th class="px-8 py-4">Department</th>
+                        <th class="px-8 py-4">Role</th>
+                        <th class="px-8 py-4">System Status</th>
+                        <th class="px-8 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/40">
+                    {[
+                        { name: 'Praneeth Kumar', email: 'pk@bpa.pro', dept: 'Operations', role: 'HQ Admin', status: 'Online' },
+                        { name: 'Sarah Jenkins', email: 'sj@bpa.pro', dept: 'HR', role: 'Manager', status: 'Offline' },
+                        { name: 'Michael Ross', email: 'mr@bpa.pro', dept: 'Finance', role: 'Approver', status: 'Online' },
+                        { name: 'Emma Wilson', email: 'ew@bpa.pro', dept: 'Engineering', role: 'DevOps', status: 'Away' }
+                    ].map(user => (
+                        <tr class="hover:bg-slate-800/30 transition-all cursor-pointer group">
+                            <td class="px-8 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-xs font-bold text-white uppercase border border-slate-700">
+                                        {user.name.split(' ').map(n => n[0]).join('')}
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">{user.name}</p>
+                                        <p class="text-[10px] text-slate-500">{user.email}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-8 py-5 text-sm font-medium text-slate-400">{user.dept}</td>
+                            <td class="px-8 py-5 text-sm font-medium text-slate-400 italic font-mono">{user.role}</td>
+                            <td class="px-8 py-5">
+                                <div class="flex items-center gap-2">
+                                    <div class={`w-1.5 h-1.5 rounded-full ${user.status === 'Online' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-600'}`}></div>
+                                    <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">{user.status}</span>
+                                </div>
+                            </td>
+                            <td class="px-8 py-5 text-right">
+                                <button class="text-slate-500 hover:text-white transition-colors">
+                                    <MoreVertical size={18} />
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </div>
+  </div>
+</DashboardLayout>

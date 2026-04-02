@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   BarChart, 
   Bar, 
@@ -16,6 +16,7 @@ import {
   AreaChart,
   Area
 } from 'recharts';
+import { motion, AnimatePresence } from 'framer-motion';
 import { GlassCard } from './GlassCard';
 import { 
   TrendingUp, 
@@ -26,7 +27,11 @@ import {
   MoreVertical,
   Calendar,
   Download,
-  Share2
+  Share2,
+  RefreshCw,
+  Cpu,
+  Activity,
+  ChevronRight
 } from 'lucide-react';
 
 const throughputData = [
@@ -48,43 +53,76 @@ const departmentUsage = [
 const COLORS = ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b'];
 
 export const AnalyticsHub = () => {
+    const [isRefreshing, setIsRefreshing] = useState(false);
+    const [stats, setStats] = useState(throughputData);
+    const [selectedMetric, setSelectedMetric] = useState('Throughput');
+
+    const refreshData = () => {
+        setIsRefreshing(true);
+        setTimeout(() => {
+            setStats(prev => prev.map(d => ({
+                ...d,
+                processed: Math.floor(d.processed + (Math.random() * 500 - 250)),
+                optimized: Math.floor(d.optimized + (Math.random() * 500 - 250))
+            })));
+            setIsRefreshing(false);
+        }, 1200);
+    };
+
     return (
         <div className="space-y-8 pb-32">
             {/* Action Bar */}
-            <div className="flex justify-between items-center bg-slate-900/40 p-5 rounded-3xl border border-slate-800">
-               <div className="flex gap-4">
+            <div className="flex flex-col lg:flex-row justify-between items-center bg-slate-900/40 p-5 rounded-3xl border border-slate-800 gap-6">
+               <div className="flex flex-wrap gap-4">
                   <div className="px-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
                      <Calendar size={14} /> Full Q1 Report
                   </div>
                   <div className="px-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
                      <Target size={14} /> KPI Set: Corporate v2.0
                   </div>
+                  <button 
+                    onClick={refreshData}
+                    className={`px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-indigo-400 flex items-center gap-2 hover:bg-slate-700 transition-all ${isRefreshing ? 'animate-pulse' : ''}`}
+                  >
+                     <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} /> 
+                     {isRefreshing ? 'Recalculating...' : 'Refresh Intelligence'}
+                  </button>
                </div>
-               <div className="flex gap-2">
-                  <button className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-white border border-slate-700 transition-all shadow-xl shadow-slate-900/50">
+               <div className="flex gap-2 w-full lg:w-auto">
+                  <button className="flex-1 lg:flex-none p-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-white border border-slate-700 transition-all shadow-xl shadow-slate-900/50">
                      <Share2 size={18} />
                   </button>
-                  <button className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-bold text-white shadow-xl shadow-indigo-600/30 transition-all">
-                     <Download size={18} /> Export Performance Data
+                  <button className="flex-[2] lg:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-bold text-white shadow-xl shadow-indigo-600/30 transition-all">
+                     <Download size={18} /> Export Data
                   </button>
                </div>
             </div>
 
             {/* Performance Overview */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-               <GlassCard className="p-8 h-[450px]">
+               <GlassCard className="p-8 h-[500px]">
                   <div className="flex justify-between items-center mb-10">
                      <div>
                         <h3 className="text-xl font-black text-white">Throughput Velocity</h3>
-                        <p className="text-slate-500 text-sm">Monthly comparison of processed vs optimized tasks</p>
+                        <div className="flex gap-4 mt-2">
+                           {['Throughput', 'Accuracy', 'Latency'].map(m => (
+                             <button 
+                                key={m}
+                                onClick={() => setSelectedMetric(m)}
+                                className={`text-xs font-black uppercase tracking-widest transition-all ${selectedMetric === m ? 'text-indigo-400 border-b-2 border-indigo-400 pb-1' : 'text-slate-500 hover:text-slate-300'}`}
+                             >
+                               {m}
+                             </button>
+                           ))}
+                        </div>
                      </div>
                      <TrendingUp className="text-emerald-500" />
                   </div>
-                  <div className="h-[300px] w-full">
+                  <div className="h-[320px] w-full">
                      <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={throughputData}>
+                        <AreaChart data={stats}>
                            <defs>
-                              <linearGradient id="colorProc" x1="0" y1="0" x2="0" y2="1">
+                              <linearGradient id="colorProcAnalytics" x1="0" y1="0" x2="0" y2="1">
                                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4}/>
                                  <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
                               </linearGradient>
@@ -92,9 +130,12 @@ export const AnalyticsHub = () => {
                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
                            <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 12 }} />
                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 12 }} />
-                           <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px' }} />
-                           <Area type="monotone" dataKey="processed" stroke="#6366f1" strokeWidth={3} fillOpacity={1} fill="url(#colorProc)" />
-                           <Area type="monotone" dataKey="optimized" stroke="#0ea5e9" strokeWidth={3} fillOpacity={0} />
+                           <Tooltip 
+                             contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px' }}
+                             itemStyle={{ fontWeight: 'black', textTransform: 'uppercase', fontSize: '10px' }}
+                           />
+                           <Area type="monotone" dataKey="processed" stroke="#6366f1" strokeWidth={4} fillOpacity={1} fill="url(#colorProcAnalytics)" />
+                           <Area type="monotone" dataKey="optimized" stroke="#0ea5e9" strokeWidth={2} fillOpacity={0} />
                         </AreaChart>
                      </ResponsiveContainer>
                   </div>
@@ -110,23 +151,23 @@ export const AnalyticsHub = () => {
                                  data={departmentUsage}
                                  cx="50%"
                                  cy="50%"
-                                 innerRadius={60}
-                                 outerRadius={90}
-                                 paddingAngle={8}
+                                 innerRadius={70}
+                                 outerRadius={100}
+                                 paddingAngle={10}
                                  dataKey="value"
                               >
                                  {departmentUsage.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} stroke="rgba(0,0,0,0.2)" />
+                                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                  ))}
                               </Pie>
                               <Tooltip />
                            </PieChart>
                         </ResponsiveContainer>
                      </div>
-                     <div className="grid grid-cols-2 gap-4 mt-4">
+                     <div className="grid grid-cols-2 gap-4 mt-6">
                         {departmentUsage.map((entry, index) => (
                            <div key={entry.name} className="flex items-center gap-2">
-                              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[index] }}></div>
+                              <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[index] }}></div>
                               <span className="text-xs font-bold text-slate-400">{entry.name}</span>
                            </div>
                         ))}
@@ -136,17 +177,25 @@ export const AnalyticsHub = () => {
                   <GlassCard className="p-8 bg-indigo-600/5 border-indigo-500/20">
                      <div className="flex flex-col h-full justify-between">
                         <div>
-                           <div className="w-12 h-12 bg-indigo-600/20 rounded-xl flex items-center justify-center text-indigo-400 mb-4 border border-indigo-500/30">
-                              <Zap size={24} fill="currentColor" />
+                           <div className="w-14 h-14 bg-indigo-600/20 rounded-2xl flex items-center justify-center text-indigo-400 mb-6 border border-indigo-500/30">
+                              <Cpu size={28} fill="currentColor" />
                            </div>
-                           <h3 className="text-xl font-black text-white leading-tight mb-2">Automated Optimization Prediction</h3>
-                           <p className="text-slate-500 text-sm">Our AI predicts next month's workload will increase by <span className="text-indigo-400 font-bold">14.2%</span> due to seasonal trends.</p>
+                           <h3 className="text-2xl font-black text-white leading-tight mb-3">AI Cluster Prediction</h3>
+                           <p className="text-slate-500 text-sm leading-relaxed">System neural network suggests <span className="text-indigo-400 font-black">8.4%</span> additional overhead optimization with current node configurations.</p>
                         </div>
-                        <div className="space-y-4 pt-6">
-                           <div className="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
-                              <div className="h-full w-[82%] bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(79,70,229,0.4)]"></div>
+                        <div className="space-y-4 pt-8">
+                           <div className="flex justify-between items-end mb-2">
+                              <span className="text-[10px] uppercase font-black tracking-widest text-slate-500">Node Entropy</span>
+                              <span className="text-lg font-black text-white">82%</span>
                            </div>
-                           <p className="text-[10px] uppercase font-black tracking-widest text-slate-600">Infrastructure Capacity: 82% utilized</p>
+                           <div className="h-2.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                              <motion.div 
+                                initial={{ width: 0 }}
+                                animate={{ width: '82%' }}
+                                transition={{ duration: 1.5, ease: "easeOut" }}
+                                className="h-full bg-indigo-500 rounded-full shadow-[0_0_15px_rgba(79,70,229,0.5)]"
+                              ></motion.div>
+                           </div>
                         </div>
                      </div>
                   </GlassCard>
@@ -154,9 +203,12 @@ export const AnalyticsHub = () => {
             </div>
 
             {/* Detailed Metrics Table */}
-            <GlassCard className="p-0 overflow-hidden">
-               <div className="p-8 border-b border-slate-800 flex justify-between items-center">
-                  <h2 className="text-xl font-black text-white uppercase tracking-tighter">Workflow Performance Matrix</h2>
+            <GlassCard className="p-0 overflow-hidden border-slate-800">
+               <div className="p-8 border-b border-slate-800 flex justify-between items-center bg-slate-900/20">
+                  <h2 className="text-xl font-black text-white uppercase tracking-tighter flex items-center gap-3">
+                     <Activity className="text-indigo-500" />
+                     Workflow Performance Matrix
+                  </h2>
                   <div className="p-2.5 bg-slate-800 rounded-xl text-slate-400 hover:text-white cursor-pointer transition-all">
                      <MoreVertical size={18} />
                   </div>
@@ -165,33 +217,44 @@ export const AnalyticsHub = () => {
                   <table className="w-full text-left">
                      <thead>
                         <tr className="bg-slate-900/50 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-800">
-                           <th className="px-8 py-4">Process Name</th>
-                           <th className="px-8 py-4">Avg. Cycle Time</th>
-                           <th className="px-8 py-4">Reliability</th>
-                           <th className="px-8 py-4">AI Score</th>
-                           <th className="px-8 py-4">Action</th>
+                           <th className="px-8 py-5">Process Identity</th>
+                           <th className="px-8 py-5">Avg Cycle</th>
+                           <th className="px-8 py-5">Reliability</th>
+                           <th className="px-8 py-5">System Health</th>
+                           <th className="px-8 py-5 text-right">Navigation</th>
                         </tr>
                      </thead>
                      <tbody className="divide-y divide-slate-800/40">
                         {['Invoice Processing', 'Lead Qualification', 'Employee Onboarding', 'Refund Dispatch', 'System Health Check'].map((name, i) => (
-                           <tr key={name} className="hover:bg-slate-800/20 transition-all group">
-                              <td className="px-8 py-6 font-bold text-white group-hover:text-indigo-400 transition-colors uppercase tracking-tight text-sm">{name}</td>
-                              <td className="px-8 py-6 text-slate-400 font-medium font-mono text-xs">{(Math.random() * 5 + 1).toFixed(1)} hrs</td>
+                           <motion.tr 
+                             key={name}
+                             initial={{ opacity: 0 }}
+                             animate={{ opacity: 1 }}
+                             transition={{ delay: i * 0.1 }}
+                             className="hover:bg-slate-800/30 transition-all group cursor-pointer"
+                           >
+                              <td className="px-8 py-6 font-black text-white group-hover:text-indigo-400 transition-colors uppercase tracking-tight text-sm flex items-center gap-3">
+                                 <div className={`w-1.5 h-1.5 rounded-full ${i === 2 ? 'bg-amber-500' : 'bg-indigo-500'}`}></div>
+                                 {name}
+                              </td>
+                              <td className="px-8 py-6 text-slate-400 font-bold font-mono text-xs italic">{(3.2 + i * 0.4).toFixed(1)} hrs</td>
                               <td className="px-8 py-6">
                                  <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                                    <span className="text-slate-300 font-bold text-xs">99.{(Math.random() * 9).toFixed(0)}%</span>
+                                    <div className={`w-2 h-2 rounded-full ${i === 2 ? 'bg-amber-500' : 'bg-emerald-500'}`}></div>
+                                    <span className="text-slate-300 font-black text-xs">99.{9 - i}%</span>
                                  </div>
                               </td>
                               <td className="px-8 py-6">
-                                 <div className="px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-md text-indigo-400 font-black text-[10px] animate-pulse-slow">
-                                    A+ OPTIMIZED
+                                 <div className={`px-4 py-1.5 rounded-lg font-black text-[10px] inline-block border ${i === 2 ? 'bg-amber-500/10 border-amber-500/20 text-amber-500' : 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'}`}>
+                                    {i === 2 ? 'REQUIRES ATTENTION' : 'A+ OPTIMIZED'}
                                  </div>
                               </td>
                               <td className="px-8 py-6 text-right">
-                                 <button className="text-indigo-400 font-black text-[10px] border-b-2 border-indigo-400/20 hover:border-indigo-400 transition-all uppercase tracking-widest">Details</button>
+                                 <button className="text-indigo-400 font-black text-[10px] hover:text-white transition-all uppercase tracking-widest flex items-center gap-1 ml-auto">
+                                   Inspect <ChevronRight size={12} />
+                                 </button>
                               </td>
-                           </tr>
+                           </motion.tr>
                         ))}
                      </tbody>
                   </table>

@@ -140,9 +140,10 @@ interface SidebarItemProps {
   color?: string;
 }
 
-const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color = "" }: SidebarItemProps) => {
+const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color = "", path = "#" }: SidebarItemProps & { path?: string }) => {
   return (
-    <div
+    <a
+      href={path}
       onClick={onClick}
       className={`
         group relative flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-all duration-200
@@ -169,6 +170,6 @@ const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color 
       {isActive && (
         <div className="absolute right-3 w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_#6366f1]"></div>
       )}
-    </div>
+    </a>
   );
 };

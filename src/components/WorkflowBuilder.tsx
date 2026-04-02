@@ -149,6 +149,26 @@ export const WorkflowBuilder = () => {
 
   const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
+  const addNode = (type: string = 'Action') => {
+     const id = (nodes.length + 1).toString();
+     const newNode = {
+        id,
+        type: 'custom',
+        data: { 
+          label: `New ${type} Step`, 
+          type, 
+          description: `Automatically created ${type.toLowerCase()} node`, 
+          icon: type === 'Trigger' ? Clock : type === 'Approval' ? UserCheck : type === 'Email' ? Mail : type === 'DB' ? Database : Zap 
+        },
+        position: { x: 250, y: nodes.length * 150 + 50 }
+     };
+     setNodes((nds) => nds.concat(newNode));
+  };
+
+  const saveWorkflow = () => {
+     alert('Workflow configuration saved and synchronized with enterprise backend.');
+  };
+
   return (
     <div className="h-[calc(100vh-180px)] w-full rounded-3xl border border-slate-800 bg-slate-900/50 overflow-hidden relative group">
       <ReactFlow
@@ -169,10 +189,16 @@ export const WorkflowBuilder = () => {
         />
         
         <Panel position="top-right" className="flex gap-2">
-           <button className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white shadow-xl shadow-indigo-600/20 transition-all active:scale-95">
+           <button 
+             onClick={() => addNode()}
+             className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white shadow-xl shadow-indigo-600/20 transition-all active:scale-95"
+           >
               <Plus size={16} /> Add Step
            </button>
-           <button className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white border border-slate-700 transition-all">
+           <button 
+             onClick={saveWorkflow}
+             className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white border border-slate-700 transition-all active:scale-95"
+           >
               <Save size={16} /> Save Workflow
            </button>
         </Panel>
@@ -187,14 +213,14 @@ export const WorkflowBuilder = () => {
 
       {/* Floating Toolbar Sidebar */}
       <div className="absolute right-6 top-24 bottom-6 w-20 flex flex-col gap-4 py-6 bg-slate-950/80 backdrop-blur-md rounded-2xl border border-slate-800 items-center overflow-y-auto">
-         <PanelIconButton icon={Plus} label="New" />
+         <PanelIconButton icon={Plus} label="New" onClick={() => addNode()} />
          <div className="w-8 h-[1px] bg-slate-800 mx-auto"></div>
-         <PanelIconButton icon={Clock} label="Trigger" />
-         <PanelIconButton icon={UserCheck} label="Approval" />
-         <PanelIconButton icon={Mail} label="Email" />
-         <PanelIconButton icon={Database} label="DB" />
+         <PanelIconButton icon={Clock} label="Trigger" onClick={() => addNode('Trigger')} />
+         <PanelIconButton icon={UserCheck} label="Approval" onClick={() => addNode('Approval')} />
+         <PanelIconButton icon={Mail} label="Email" onClick={() => addNode('Email')} />
+         <PanelIconButton icon={Database} label="DB" onClick={() => addNode('DB')} />
          <div className="mt-auto">
-            <PanelIconButton icon={Settings} label="Config" />
+            <PanelIconButton icon={Settings} label="Config" onClick={() => alert('Configuration panel active.')} />
          </div>
       </div>
     </div>
@@ -204,10 +230,14 @@ export const WorkflowBuilder = () => {
 interface PanelIconButtonProps {
   icon: React.ElementType;
   label: string;
+  onClick: () => void;
 }
 
-const PanelIconButton = ({ icon: Icon, label }: PanelIconButtonProps) => (
-  <button className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all">
+const PanelIconButton = ({ icon: Icon, label, onClick }: PanelIconButtonProps) => (
+  <button 
+    onClick={onClick}
+    className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all"
+  >
     <Icon size={20} />
     <span className="absolute right-full mr-4 px-2 py-1 rounded bg-slate-800 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
         Add {label}

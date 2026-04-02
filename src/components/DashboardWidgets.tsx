@@ -1,15 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
-  ArrowUpRight, 
-  ArrowDownRight, 
+  TrendingUp, 
+  Users, 
+  Zap, 
   Clock, 
-  Activity, 
-  CheckCircle2, 
-  AlertCircle,
-  TrendingUp,
-  BrainCircuit,
-  Zap,
-  MoreVertical
+  ArrowUpRight, 
+  ArrowDownRight,
+  MoreVertical,
+  Activity,
+  Calendar,
+  Filter
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -18,28 +18,24 @@ import {
   YAxis, 
   CartesianGrid, 
   Tooltip, 
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
+import { motion } from 'framer-motion';
 import { GlassCard } from './GlassCard';
 
-const data = [
-  { name: 'Mon', active: 120, completed: 80 },
-  { name: 'Tue', active: 150, completed: 110 },
-  { name: 'Wed', active: 180, completed: 140 },
-  { name: 'Thu', active: 140, completed: 160 },
-  { name: 'Fri', active: 210, completed: 190 },
-  { name: 'Sat', active: 90, completed: 70 },
-  { name: 'Sun', active: 110, completed: 95 },
+const initialChartData = [
+  { name: '00:00', load: 45, optimized: 32 },
+  { name: '04:00', load: 52, optimized: 38 },
+  { name: '08:00', load: 85, optimized: 65 },
+  { name: '12:00', load: 78, optimized: 60 },
+  { name: '16:00', load: 92, optimized: 75 },
+  { name: '20:00', load: 65, optimized: 50 },
 ];
 
-const efficiencyData = [
-  { name: 'HR', value: 85 },
-  { name: 'Fin', value: 92 },
-  { name: 'Ops', value: 78 },
-  { name: 'Sup', value: 88 },
+const distributionData = [
+  { name: 'HR', value: 45 },
+  { name: 'Ops', value: 92 },
+  { name: 'Fin', value: 68 },
   { name: 'Dev', value: 95 },
 ];
 
@@ -55,179 +51,141 @@ export const StatCard = ({ title, value, trend, icon: Icon, color }: StatCardPro
   <GlassCard className="p-6">
     <div className="flex justify-between items-start mb-4">
       <div className={`p-3 rounded-xl ${color} bg-opacity-10 border border-current border-opacity-20`}>
-        <Icon className={`w-6 h-6 ${color}`} />
+        <Icon className={`w-6 h-6 ${color.replace('bg-', 'text-')}`} />
       </div>
-      <div className={`flex items-center gap-1 text-sm font-medium ${trend >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
-        {trend >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
+      <div className={`flex items-center gap-1 text-xs font-bold ${trend >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+        {trend >= 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
         {Math.abs(trend)}%
       </div>
     </div>
     <div>
-      <p className="text-slate-400 text-sm font-medium">{title}</p>
-      <h3 className="text-2xl font-bold text-white mt-1">{value}</h3>
-    </div>
-    
-    {/* Micro-sparkline simulation */}
-    <div className="mt-4 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-       <div 
-         className={`h-full rounded-full ${color.replace('text-', 'bg-')} transition-all duration-1000 ease-out`}
-         style={{ width: `${Math.random() * 40 + 60}%` }}
-       ></div>
+      <p className="text-slate-500 text-sm font-medium mb-1">{title}</p>
+      <h3 className="text-2xl font-bold text-white tracking-tight">{value}</h3>
     </div>
   </GlassCard>
 );
 
-export const ActiveWorkflowsChart = () => (
-  <GlassCard className="p-8 h-[400px] flex flex-col">
-    <div className="flex justify-between items-center mb-8">
-      <div>
-        <h3 className="text-lg font-bold text-white">Workflow Activity</h3>
-        <p className="text-slate-400 text-sm">Real-time throughput across all departments</p>
-      </div>
-      <div className="flex bg-slate-900/50 p-1 rounded-lg border border-slate-800">
-        <button className="px-3 py-1 text-xs font-medium bg-indigo-600 text-white rounded-md shadow-lg shadow-indigo-500/20">7 Days</button>
-        <button className="px-3 py-1 text-xs font-medium text-slate-500 hover:text-slate-300">30 Days</button>
-      </div>
-    </div>
-    
-    <div className="flex-1 w-full min-h-0">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data}>
-          <defs>
-            <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3}/>
-              <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
-            </linearGradient>
-          </defs>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
-          <XAxis 
-            dataKey="name" 
-            axisLine={false} 
-            tickLine={false} 
-            tick={{ fill: '#64748b', fontSize: 12 }} 
-            dy={10}
-          />
-          <YAxis 
-            axisLine={false} 
-            tickLine={false} 
-            tick={{ fill: '#64748b', fontSize: 12 }} 
-          />
-          <Tooltip 
-            contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff' }}
-            itemStyle={{ color: '#fff' }}
-          />
-          <Area 
-            type="monotone" 
-            dataKey="active" 
-            stroke="#6366f1" 
-            strokeWidth={3}
-            fillOpacity={1} 
-            fill="url(#colorActive)" 
-            animationDuration={2000}
-          />
-        </AreaChart>
-      </ResponsiveContainer>
-    </div>
-  </GlassCard>
-);
+export const DashboardWidgets = () => {
+  const [activeRange, setActiveRange] = useState('24h');
+  const [chartData, setChartData] = useState(initialChartData);
+  const [liveStats, setLiveStats] = useState({
+    active: 124,
+    completed: 1482,
+    savings: 12.4,
+    uptime: 99.98
+  });
 
-export const EfficiencyBarChart = () => (
-    <GlassCard className="p-8 h-[400px] flex flex-col">
-        <div className="flex justify-between items-center mb-8">
+  // Simulate live data updates
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveStats(prev => ({
+        ...prev,
+        active: prev.active + (Math.random() > 0.5 ? 1 : -1),
+        completed: prev.completed + (Math.random() > 0.8 ? 1 : 0)
+      }));
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleRangeChange = (range: string) => {
+    setActiveRange(range);
+    // Simulate data morphing
+    setChartData(prev => prev.map(d => ({
+      ...d,
+      load: Math.max(10, Math.min(100, d.load + (Math.random() * 20 - 10))),
+      optimized: Math.max(5, Math.min(90, d.optimized + (Math.random() * 20 - 10)))
+    })));
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Stats Cluster */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StatCard title="Active Automations" value={liveStats.active} trend={12} icon={Zap} color="bg-indigo-500" />
+        <StatCard title="Total Completed" value={liveStats.completed.toLocaleString()} trend={8} icon={Activity} color="bg-emerald-500" />
+        <StatCard title="Operational Savings" value={`$${liveStats.savings}k`} trend={15} icon={TrendingUp} color="bg-amber-500" />
+        <StatCard title="System Reliability" value={`${liveStats.uptime}%`} trend={0.02} icon={Clock} color="bg-blue-500" />
+      </div>
+
+      {/* Main Analytics Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <GlassCard className="lg:col-span-2 p-8">
+          <div className="flex justify-between items-center mb-8">
             <div>
-                <h3 className="text-lg font-bold text-white">Department Efficiency</h3>
-                <p className="text-slate-400 text-sm">Average task completion rate (%)</p>
+              <h3 className="text-xl font-bold text-white mb-1">Process Throughput</h3>
+              <p className="text-slate-500 text-sm">System load vs AI-optimized execution paths</p>
             </div>
-            <Activity className="text-indigo-500 w-5 h-5" />
-        </div>
+            <div className="flex bg-slate-800/50 p-1 rounded-lg border border-slate-700">
+               {['24h', '7d', '30d'].map(r => (
+                 <button 
+                  key={r}
+                  onClick={() => handleRangeChange(r)}
+                  className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${activeRange === r ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-500'}`}
+                 >
+                   {r}
+                 </button>
+               ))}
+            </div>
+          </div>
 
-        <div className="flex-1 w-full min-h-0">
+          <div className="h-[320px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={efficiencyData}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
-                    <XAxis 
-                        dataKey="name" 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fill: '#64748b', fontSize: 12 }}
-                        dy={10}
-                    />
-                    <YAxis 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fill: '#64748b', fontSize: 12 }}
-                        domain={[0, 100]}
-                    />
-                    <Tooltip 
-                        cursor={{ fill: 'rgba(255,255,255,0.05)' }}
-                        contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px' }}
-                    />
-                    <Bar dataKey="value" radius={[6, 6, 0, 0]} barSize={40}>
-                        {efficiencyData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={index % 2 === 0 ? '#6366f1' : '#0ea5e9'} />
-                        ))}
-                    </Bar>
-                </BarChart>
+              <AreaChart data={chartData}>
+                <defs>
+                  <linearGradient id="colorLoad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
+                <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#1e293b', borderRadius: '12px', color: '#fff' }}
+                  itemStyle={{ fontSize: '12px' }}
+                />
+                <Area type="monotone" dataKey="load" stroke="#6366f1" strokeWidth={3} fillOpacity={1} fill="url(#colorLoad)" />
+                <Area type="monotone" dataKey="optimized" stroke="#10b981" strokeWidth={3} fillOpacity={0} />
+              </AreaChart>
             </ResponsiveContainer>
-        </div>
-    </GlassCard>
-);
+          </div>
+        </GlassCard>
 
-export const TasksList = () => (
-  <GlassCard className="p-0">
-    <div className="p-6 border-b border-slate-800/50 flex justify-between items-center">
-      <h3 className="text-lg font-bold text-white">Priority Inbox</h3>
-      <button className="text-xs font-semibold text-indigo-400 hover:text-indigo-300">View All Tasks</button>
-    </div>
-    <div className="divide-y divide-slate-800/50">
-      {[1, 2, 3, 4, 5].map((i) => (
-        <div key={i} className="p-4 hover:bg-slate-800/30 transition-colors flex items-center gap-4 group">
-          <div className={`w-10 h-10 rounded-lg flex items-center justify-center border ${i === 2 ? 'bg-amber-500/10 border-amber-500/30 text-amber-500' : 'bg-slate-800 border-slate-700 text-slate-400'}`}>
-            {i === 2 ? <AlertCircle size={20} /> : <Clock size={20} />}
-          </div>
-          <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-semibold text-white truncate">Finance: Q1 Budget Review Approval</h4>
-            <p className="text-xs text-slate-500 mt-0.5">Assigned to you • 2 hours remaining</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button className="px-3 py-1.5 rounded-lg bg-indigo-600/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-              Review
-            </button>
-            <button className="p-1.5 rounded-lg text-slate-500 hover:text-white">
+        {/* Dept Distribution */}
+        <GlassCard className="p-8">
+          <div className="flex justify-between items-center mb-8">
+            <h3 className="text-xl font-bold text-white">Dept Velocity</h3>
+            <button className="p-2 bg-slate-800/50 rounded-lg text-slate-500 hover:text-white transition-colors">
               <MoreVertical size={16} />
             </button>
           </div>
-        </div>
-      ))}
-    </div>
-  </GlassCard>
-);
+          
+          <div className="space-y-6">
+            {distributionData.map((dept, index) => (
+              <div key={dept.name} className="space-y-2">
+                <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
+                  <span className="text-slate-400">{dept.name}</span>
+                  <span className="text-indigo-400">{dept.value}%</span>
+                </div>
+                <div className="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                  <motion.div 
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${dept.value}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: index * 0.1 }}
+                    className="h-full bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(79,70,229,0.4)]"
+                  ></motion.div>
+                </div>
+              </div>
+            ))}
+          </div>
 
-export const AIOptimizationCard = () => (
-  <GlassCard className="p-6 bg-gradient-to-br from-indigo-600/20 to-blue-600/10 border-indigo-500/30 relative overflow-hidden h-full">
-    {/* Abstract AI Visual decoration */}
-    <div className="absolute -right-12 -top-12 w-48 h-48 bg-indigo-500/10 blur-[60px] rounded-full"></div>
-    <div className="absolute -left-12 -bottom-12 w-48 h-48 bg-blue-500/10 blur-[60px] rounded-full"></div>
-    
-    <div className="relative z-10">
-      <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm mb-4">
-        <BrainCircuit size={18} />
-        <span>AI INSIGHTS</span>
-      </div>
-      <h3 className="text-xl font-bold text-white mb-3">Process Bottleneck Detected</h3>
-      <p className="text-slate-300 text-sm leading-relaxed mb-6">
-        Finance approval workflows are stalling in the "Legal Review" stage. Suggesting parallel routing for non-disclosure items to reduce cycle time by <span className="text-emerald-400 font-bold underline decoration-emerald-400/30">24%</span>.
-      </p>
-      
-      <div className="space-y-3">
-        <button className="w-full py-3 bg-white text-slate-900 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-100 transition-all shadow-xl shadow-white/5">
-          <Zap size={16} fill="currentColor" />
-          Implement Optimization
-        </button>
-        <button className="w-full py-3 bg-white/10 text-white rounded-xl font-bold text-sm hover:bg-white/20 transition-all border border-white/10">
-          View Detailed Analytics
-        </button>
+          <div className="mt-12 p-4 rounded-xl bg-indigo-600/5 border border-indigo-500/20 text-center">
+             <p className="text-xs text-indigo-400 font-bold mb-1">AI Recommendation</p>
+             <p className="text-[10px] text-slate-500">Allocate 15% more compute to Ops Module to resolve Q2 latency.</p>
+          </div>
+        </GlassCard>
       </div>
     </div>
-  </GlassCard>
-);
+  );
+};

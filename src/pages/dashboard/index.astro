@@ -1,69 +1,23 @@
 ---
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
-import { 
-  StatCard, 
-  ActiveWorkflowsChart, 
-  TasksList, 
-  AIOptimizationCard,
-  EfficiencyBarChart
-} from '../../components/DashboardWidgets';
-import { Activity, CheckCircle2, Clock, Zap } from 'lucide-react';
+import { DashboardWidgets } from '../../components/DashboardWidgets';
+import { TasksView } from '../../components/TasksView';
 ---
 
 <DashboardLayout title="Operational Dashboard">
-  <!-- Key Performance Indicators -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <StatCard 
-      client:idle
-      title="Active Workflows" 
-      value="1,284" 
-      trend={12.5} 
-      icon={Activity} 
-      color="text-indigo-500" 
-    />
-    <StatCard 
-      client:idle
-      title="Completed Tasks" 
-      value="18,492" 
-      trend={8.2} 
-      icon={CheckCircle2} 
-      color="text-emerald-500" 
-    />
-    <StatCard 
-      client:idle
-      title="Avg. Cycle Time" 
-      value="14.2h" 
-      trend={-4.1} 
-      icon={Clock} 
-      color="text-blue-500" 
-    />
-    <StatCard 
-      client:idle
-      title="Efficiency Gain" 
-      value="+22%" 
-      trend={5.4} 
-      icon={Zap} 
-      color="text-amber-500" 
-    />
-  </div>
+  <div className="space-y-12">
+    <!-- Main Dashboard Metrics and Charts -->
+    <section>
+      <DashboardWidgets client:load />
+    </section>
 
-  <!-- Charts and AI Insights -->
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-    <div class="lg:col-span-2">
-      <ActiveWorkflowsChart client:load />
-    </div>
-    <div class="lg:col-span-1">
-      <AIOptimizationCard client:load />
-    </div>
-  </div>
-
-  <!-- Task Management and Bottleneck reporting -->
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <div class="lg:col-span-1">
-      <EfficiencyBarChart client:load />
-    </div>
-    <div class="lg:col-span-2">
-       <TasksList client:load />
-    </div>
+    <!-- Detailed Task Management -->
+    <section>
+      <div className="mb-6">
+        <h2 className="text-2xl font-black text-white uppercase tracking-tighter">Workflow Execution Queue</h2>
+        <p className="text-slate-500 text-sm">Real-time status of all active BPA processes</p>
+      </div>
+      <TasksView client:load />
+    </section>
   </div>
 </DashboardLayout>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   CheckCircle2, 
   Clock, 
@@ -12,11 +12,14 @@ import {
   List,
   ChevronRight,
   ShieldAlert,
-  ArrowRight
+  ArrowRight,
+  Trash2,
+  CheckCircle
 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { GlassCard } from './GlassCard';
 
-const tasks = [
+const initialTasks = [
   { id: 1, title: 'Invoice Approval: HR Q1 Benefits', dept: 'HR', status: 'Pending', priority: 'High', delay: '2h overdue', assignee: 'Praneeth K.' },
   { id: 2, title: 'Vendor Onboarding: TechStack Inc', dept: 'Ops', status: 'In Review', priority: 'Medium', delay: '4h remaining', assignee: 'Praneeth K.' },
   { id: 3, title: 'Audit Log: Finance Review v2.1', dept: 'Finance', status: 'Blocked', priority: 'Critical', delay: 'AI Alert: Delay Expected', assignee: 'Praneeth K.' },
@@ -25,15 +28,48 @@ const tasks = [
 ];
 
 export const TasksView = () => {
-  const [view, setView] = useState<'list' | 'grid'>('list');
+  const [tasks, setTasks] = useState(initialTasks);
   const [activeTab, setActiveTab] = useState('My Tasks');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredTasks = useMemo(() => {
+     let result = tasks;
+     if (activeTab !== 'My Tasks' && activeTab !== 'Archive') {
+       // Mock department filtering for demonstration
+       result = tasks.filter(t => t.dept.toLowerCase() === activeTab.replace(' Queue', '').toLowerCase());
+     }
+     if (searchQuery) {
+       result = result.filter(t => 
+         t.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+         t.dept.toLowerCase().includes(searchQuery.toLowerCase())
+       );
+     }
+     return result;
+  }, [tasks, activeTab, searchQuery]);
+
+  const completeTask = (id: number) => {
+     setTasks(prev => prev.filter(t => t.id !== id));
+  };
+
+  const addTask = () => {
+     const newTask = {
+       id: Date.now(),
+       title: 'New Automation Request: ' + (Math.random() * 1000).toFixed(0),
+       dept: 'Ops',
+       status: 'Pending',
+       priority: 'Medium',
+       delay: 'Just Arrival',
+       assignee: 'Praneeth K.'
+     };
+     setTasks(prev => [newTask, ...prev]);
+  };
 
   return (
     <div className="space-y-6">
       {/* Filtering and Actions */}
       <div className="flex flex-col md:flex-row justify-between items-center bg-slate-900/50 p-4 rounded-2xl border border-slate-800 gap-4">
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
-           {['My Tasks', 'Assigned', 'Team Queue', 'Archive'].map((tab) => (
+        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800 whitespace-nowrap overflow-x-auto no-scrollbar">
+           {['My Tasks', 'HR Queue', 'Finance Queue', 'Ops Queue', 'Archive'].map((tab) => (
              <button 
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -50,13 +86,15 @@ export const TasksView = () => {
               <input 
                 type="text" 
                 placeholder="Find specific task..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500/50 transition-all w-64"
               />
            </div>
-           <button className="p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-400 hover:text-white transition-all">
-              <Filter size={18} />
-           </button>
-           <button className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-bold text-white shadow-xl shadow-indigo-600/20 transition-all">
+           <button 
+             onClick={addTask}
+             className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-bold text-white shadow-xl shadow-indigo-600/20 transition-all active:scale-95"
+           >
               <Plus size={18} /> Create Task
            </button>
         </div>
@@ -64,50 +102,75 @@ export const TasksView = () => {
 
       {/* Task List / Grid & Collaboration Sidebar */}
       <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
-        <div className="xl:col-span-3 space-y-4">
-          {tasks.map((task) => (
-            <GlassCard key={task.id} className="p-0 border-slate-800 overflow-hidden hover:border-indigo-500/30 transition-all group">
-               <div className="flex flex-col md:flex-row items-center">
-                  <div className={`w-1.5 self-stretch ${task.priority === 'Critical' ? 'bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.4)]' : task.priority === 'High' ? 'bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.4)]' : 'bg-indigo-500 shadow-[0_0_12px_rgba(79,70,229,0.4)]'}`}></div>
-                  
-                  <div className="flex-1 p-6 flex flex-col md:flex-row items-center gap-8">
-                     <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1.5">
-                           <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-[10px] font-black uppercase tracking-widest border border-indigo-500/20">
-                              {task.dept}
-                           </span>
-                           <span className="text-slate-600 text-xs font-bold leading-none">•</span>
-                           <span className={`text-[10px] font-black uppercase tracking-widest ${task.status === 'Blocked' ? 'text-rose-400' : 'text-slate-400'}`}>
-                              {task.status}
-                           </span>
-                        </div>
-                        <h3 className="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors truncate">
-                           {task.title}
-                        </h3>
-                     </div>
+        <div className="xl:col-span-3 space-y-4 min-h-[400px]">
+          <AnimatePresence mode="popLayout">
+            {filteredTasks.length > 0 ? (
+              filteredTasks.map((task) => (
+                <motion.div
+                  key={task.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, x: -100 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <GlassCard className="p-0 border-slate-800 overflow-hidden hover:border-indigo-500/30 transition-all group">
+                    <div className="flex flex-col md:flex-row items-center">
+                        <div className={`w-1.5 self-stretch ${task.priority === 'Critical' ? 'bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.4)]' : task.priority === 'High' ? 'bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.4)]' : 'bg-indigo-500 shadow-[0_0_12px_rgba(79,70,229,0.4)]'}`}></div>
+                        
+                        <div className="flex-1 p-6 flex flex-col md:flex-row items-center gap-8">
+                           <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 mb-1.5">
+                                 <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-[10px] font-black uppercase tracking-widest border border-indigo-500/20">
+                                    {task.dept}
+                                 </span>
+                                 <span className="text-slate-600 text-xs font-bold leading-none">•</span>
+                                 <span className={`text-[10px] font-black uppercase tracking-widest ${task.status === 'Blocked' ? 'text-rose-400' : 'text-slate-400'}`}>
+                                    {task.status}
+                                 </span>
+                              </div>
+                              <h3 className="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors truncate">
+                                 {task.title}
+                              </h3>
+                           </div>
 
-                     <div className="flex items-center gap-12 w-full md:w-auto">
-                        <div className="flex flex-col items-start min-w-[120px]">
-                           <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1 leading-none">TIME SENSITIVITY</span>
-                           <div className={`flex items-center gap-1.5 text-sm font-bold ${task.delay.includes('overdue') ? 'text-rose-400' : task.delay.includes('AI') ? 'text-indigo-400' : 'text-slate-400'}`}>
-                              {task.delay.includes('AI') ? <ShieldAlert size={14} className="animate-pulse" /> : <Clock size={14} />}
-                              {task.delay}
+                           <div className="flex items-center gap-12 w-full md:w-auto">
+                              <div className="flex flex-col items-start min-w-[120px]">
+                                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1 leading-none">TIME SENSITIVITY</span>
+                                 <div className={`flex items-center gap-1.5 text-sm font-bold ${task.delay.includes('overdue') ? 'text-rose-400' : task.delay.includes('AI') ? 'text-indigo-400' : 'text-slate-400'}`}>
+                                    {task.delay.includes('AI') ? <ShieldAlert size={14} className="animate-pulse" /> : <Clock size={14} />}
+                                    {task.delay}
+                                 </div>
+                              </div>
+
+                              <div className="flex-1 md:flex-initial flex items-center justify-end gap-2">
+                                 <button 
+                                    onClick={() => completeTask(task.id)}
+                                    className="px-6 py-2.5 rounded-xl bg-white text-slate-950 text-sm font-black hover:bg-slate-200 transition-all shadow-xl shadow-white/5 whitespace-nowrap flex items-center gap-2 group/btn"
+                                 >
+                                    <CheckCircle size={16} className="group-hover/btn:scale-110 transition-transform" />
+                                    Complete
+                                 </button>
+                                 <button className="p-2.5 rounded-xl bg-slate-800 text-slate-400 hover:text-white border border-slate-700 transition-all">
+                                    <MoreVertical size={18} />
+                                 </button>
+                              </div>
                            </div>
                         </div>
-
-                        <div className="flex-1 md:flex-initial flex items-center justify-end gap-2">
-                           <button className="px-6 py-2.5 rounded-xl bg-white text-slate-950 text-sm font-black hover:bg-slate-200 transition-all shadow-xl shadow-white/5 whitespace-nowrap">
-                              Review Flow
-                           </button>
-                           <button className="p-2.5 rounded-xl bg-slate-800 text-slate-400 hover:text-white border border-slate-700 transition-all">
-                              <MoreVertical size={18} />
-                           </button>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </GlassCard>
-          ))}
+                    </div>
+                  </GlassCard>
+                </motion.div>
+              ))
+            ) : (
+              <div className="flex flex-col items-center justify-center p-20 bg-slate-900/30 rounded-3xl border border-slate-800/50 border-dashed">
+                 <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 mb-4">
+                    <CheckCircle2 size={32} />
+                 </div>
+                 <h4 className="text-xl font-bold text-white mb-2">Queue is Clear</h4>
+                 <p className="text-slate-500">No tasks found matching your current filter.</p>
+              </div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Activity & Collaboration Sidebar */}
