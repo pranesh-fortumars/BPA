@@ -1,0 +1,141 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { 
+  Briefcase, 
+  Layers, 
+  ArrowUpRight, 
+  ArrowDownRight, 
+  Zap, 
+  BarChart3, 
+  Users, 
+  Clock, 
+  Plus,
+  MoreHorizontal
+} from 'lucide-react';
+---
+
+<DashboardLayout title="Departmental Overview">
+  <div class="space-y-10">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div>
+            <h1 class="text-4xl font-black text-white uppercase tracking-tighter">Departmental Analytics</h1>
+            <p class="text-slate-500">Global performance benchmarks and cross-functional task velocity</p>
+        </div>
+        <button class="px-7 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-black flex items-center gap-2 shadow-2xl shadow-indigo-600/30 transition-all uppercase tracking-widest text-xs">
+            <Plus size={18} /> New Department
+        </button>
+    </div>
+
+    <!-- Cluster Performance -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {[
+            { name: 'Engineering', lead: 'Praneeth K.', efficiency: 94, trend: +2.4, color: 'text-blue-400', bg: 'bg-blue-500/10' },
+            { name: 'Human Resources', lead: 'Sarah J.', efficiency: 88, trend: +1.8, color: 'text-indigo-400', bg: 'bg-indigo-500/10' },
+            { name: 'Finance Control', lead: 'Michael R.', efficiency: 92, trend: -0.5, color: 'text-emerald-400', bg: 'bg-emerald-500/10' }
+        ].map(dept => (
+            <div class="bg-slate-900/50 border border-slate-800 p-8 rounded-[2rem] relative overflow-hidden group hover:border-slate-700 transition-all">
+                <div class={`absolute top-0 right-0 w-32 h-32 ${dept.bg} rounded-bl-full -mr-16 -mt-16 blur-3xl group-hover:scale-150 transition-transform`}></div>
+                
+                <div class="flex justify-between items-start mb-8 relative">
+                    <div class={`p-4 rounded-2xl ${dept.bg} border border-white/5`}>
+                        <Briefcase class={dept.color} size={28} />
+                    </div>
+                    <div class={`flex items-center gap-1 text-xs font-black ${dept.trend >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+                        {dept.trend >= 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
+                        {Math.abs(dept.trend)}%
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <h3 class="text-2xl font-black text-white uppercase tracking-tighter mb-1">{dept.name}</h3>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-8">Lead: {dept.lead}</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-end">
+                            <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Automation Efficiency</span>
+                            <span class={`text-lg font-black ${dept.color}`}>{dept.efficiency}%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-800/50 rounded-full overflow-hidden">
+                            <div class={`h-full ${dept.bg.replace('/10', '')} rounded-full shadow-[0_0_10px_rgba(255,255,255,0.1)]`} style={{ width: `${dept.efficiency}%` }}></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 grid grid-cols-2 gap-4">
+                    <button class="py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-white hover:border-slate-600 transition-all">
+                        View Resources
+                    </button>
+                    <button class="py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-white hover:border-slate-600 transition-all">
+                        Efficiency Log
+                    </button>
+                </div>
+            </div>
+        ))}
+    </div>
+
+    <!-- Comparative Table -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-[2.5rem] overflow-hidden shadow-2xl">
+        <div class="p-10 border-b border-slate-800 flex justify-between items-center bg-slate-950/20">
+            <div>
+                <h2 class="text-2xl font-black text-white uppercase tracking-tighter flex items-center gap-3">
+                    <Layers class="text-indigo-500" />
+                    BPA Performance Matrix
+                </h2>
+                <p class="text-slate-500 text-sm mt-1 font-medium">Comparative analysis of task volume and node processing speed</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="p-3 bg-slate-800 rounded-2xl text-slate-400 hover:text-white transition-all">
+                    <BarChart3 size={20} />
+                </button>
+                <button class="p-3 bg-slate-800 rounded-2xl text-slate-400 hover:text-white transition-all">
+                    <MoreHorizontal size={20} />
+                </button>
+            </div>
+        </div>
+        <div class="w-full overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-slate-950/40 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-800">
+                        <th class="px-10 py-6">Operational Node</th>
+                        <th class="px-10 py-6">Active Tasks</th>
+                        <th class="px-10 py-6">Success Rate</th>
+                        <th class="px-10 py-6">Avg Latency</th>
+                        <th class="px-10 py-6 text-right">Infrastructure</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/40">
+                    {[
+                        { name: 'Core Operations', tasks: 412, success: 99.8, latency: '40ms', health: 'Optimal' },
+                        { name: 'Financial Hub', tasks: 184, success: 100, latency: '12ms', health: 'Critical Node' },
+                        { name: 'HR Data Relay', tasks: 92, success: 98.4, latency: '120ms', health: 'Stable' },
+                        { name: 'Sales Pipeline', tasks: 312, success: 97.2, latency: '85ms', health: 'Stable' },
+                        { name: 'Support Tickets', tasks: 521, success: 99.1, latency: '210ms', health: 'High Load' }
+                    ].map((row, i) => (
+                        <tr class="hover:bg-slate-800/30 transition-all cursor-pointer group">
+                            <td class="px-10 py-8">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_8px_#6366f1]"></div>
+                                    <span class="text-base font-black text-white uppercase tracking-tight group-hover:text-indigo-400 transition-colors">{row.name}</span>
+                                </div>
+                            </td>
+                            <td class="px-10 py-8 text-slate-400 font-bold font-mono">{row.tasks} units</td>
+                            <td class="px-10 py-8">
+                                <div class="flex items-center gap-2">
+                                    <div class={`w-1.5 h-1.5 rounded-full ${row.success > 99 ? 'bg-emerald-500 shadow-[0_0_8px_#10b981]' : 'bg-amber-400'}`}></div>
+                                    <span class="text-sm font-black text-slate-300">{row.success}%</span>
+                                </div>
+                            </td>
+                            <td class="px-10 py-8 text-slate-500 font-bold text-sm italic">{row.latency}</td>
+                            <td class="px-10 py-8 text-right">
+                                <div class={`px-4 py-1.5 rounded-xl font-black text-[10px] inline-block border transition-all ${row.health === 'Critical Node' ? 'bg-rose-500/10 border-rose-500/30 text-rose-500' : row.health === 'Optimal' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-slate-800 border-slate-700 text-slate-400'}`}>
+                                    {row.health.toUpperCase()}
+                                </div>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </div>
+  </div>
+</DashboardLayout>
