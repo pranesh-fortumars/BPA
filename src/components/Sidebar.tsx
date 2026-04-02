@@ -131,7 +131,16 @@ export const Sidebar = () => {
   );
 };
 
-const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color = "" }) => {
+interface SidebarItemProps {
+  icon: React.ElementType;
+  label: string;
+  isActive: boolean;
+  isCollapsed: boolean;
+  onClick: () => void;
+  color?: string;
+}
+
+const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color = "" }: SidebarItemProps) => {
   return (
     <div
       onClick={onClick}

@@ -43,7 +43,15 @@ const efficiencyData = [
   { name: 'Dev', value: 95 },
 ];
 
-export const StatCard = ({ title, value, trend, icon: Icon, color }) => (
+interface StatCardProps {
+  title: string;
+  value: string | number;
+  trend: number;
+  icon: React.ElementType;
+  color: string;
+}
+
+export const StatCard = ({ title, value, trend, icon: Icon, color }: StatCardProps) => (
   <GlassCard className="p-6">
     <div className="flex justify-between items-start mb-4">
       <div className={`p-3 rounded-xl ${color} bg-opacity-10 border border-current border-opacity-20`}>

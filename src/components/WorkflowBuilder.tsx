@@ -28,7 +28,19 @@ import {
 import { GlassCard } from './GlassCard';
 
 // Custom Node Types
-const CustomNode = ({ data, selected }: { data: any, selected: boolean }) => {
+interface CustomNodeData {
+  label: string;
+  type: string;
+  description: string;
+  icon?: React.ElementType;
+}
+
+interface CustomNodeProps {
+  data: CustomNodeData;
+  selected: boolean;
+}
+
+const CustomNode = ({ data, selected }: CustomNodeProps) => {
   const Icon = data.icon || Zap;
   
   return (
@@ -189,7 +201,12 @@ export const WorkflowBuilder = () => {
   );
 };
 
-const PanelIconButton = ({ icon: Icon, label }: any) => (
+interface PanelIconButtonProps {
+  icon: React.ElementType;
+  label: string;
+}
+
+const PanelIconButton = ({ icon: Icon, label }: PanelIconButtonProps) => (
   <button className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all">
     <Icon size={20} />
     <span className="absolute right-full mr-4 px-2 py-1 rounded bg-slate-800 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
