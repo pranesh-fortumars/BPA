@@ -72,27 +72,27 @@ export const AnalyticsHub = () => {
     return (
         <div className="space-y-8 pb-32">
             {/* Action Bar */}
-            <div className="flex flex-col lg:flex-row justify-between items-center bg-slate-900/40 p-5 rounded-3xl border border-slate-800 gap-6">
+            <div className="flex flex-col lg:flex-row justify-between items-center bg-white/40 p-5 rounded-3xl border border-slate-800 gap-6">
                <div className="flex flex-wrap gap-4">
-                  <div className="px-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
+                  <div className="px-4 py-2 bg-white border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
                      <Calendar size={14} /> Full Q1 Report
                   </div>
-                  <div className="px-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
+                  <div className="px-4 py-2 bg-white border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
                      <Target size={14} /> KPI Set: Corporate v2.0
                   </div>
                   <button 
                     onClick={refreshData}
-                    className={`px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-bold text-indigo-400 flex items-center gap-2 hover:bg-slate-700 transition-all ${isRefreshing ? 'animate-pulse' : ''}`}
+                    className={`px-4 py-2 bg-white border border-slate-700 rounded-xl text-xs font-bold text-violet-400 flex items-center gap-2 hover:bg-slate-700 transition-all ${isRefreshing ? 'animate-pulse' : ''}`}
                   >
                      <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} /> 
                      {isRefreshing ? 'Recalculating...' : 'Refresh Intelligence'}
                   </button>
                </div>
                <div className="flex gap-2 w-full lg:w-auto">
-                  <button className="flex-1 lg:flex-none p-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-white border border-slate-700 transition-all shadow-xl shadow-slate-900/50">
+                  <button className="flex-1 lg:flex-none p-2.5 bg-white hover:bg-slate-700 rounded-xl text-white border border-slate-700 transition-all shadow-xl shadow-slate-900/50">
                      <Share2 size={18} />
                   </button>
-                  <button className="flex-[2] lg:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-bold text-white shadow-xl shadow-indigo-600/30 transition-all">
+                  <button className="flex-[2] lg:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-violet-600 hover:bg-violet-500 rounded-xl text-sm font-bold text-white shadow-xl shadow-violet-600/30 transition-all">
                      <Download size={18} /> Export Data
                   </button>
                </div>
@@ -109,7 +109,7 @@ export const AnalyticsHub = () => {
                              <button 
                                 key={m}
                                 onClick={() => setSelectedMetric(m)}
-                                className={`text-xs font-black uppercase tracking-widest transition-all ${selectedMetric === m ? 'text-indigo-400 border-b-2 border-indigo-400 pb-1' : 'text-slate-500 hover:text-slate-300'}`}
+                                className={`text-xs font-black uppercase tracking-widest transition-all ${selectedMetric === m ? 'text-violet-400 border-b-2 border-violet-400 pb-1' : 'text-slate-500 hover:text-slate-300'}`}
                              >
                                {m}
                              </button>
@@ -174,26 +174,26 @@ export const AnalyticsHub = () => {
                      </div>
                   </GlassCard>
 
-                  <GlassCard className="p-8 bg-indigo-600/5 border-indigo-500/20">
+                  <GlassCard className="p-8 bg-violet-600/5 border-violet-500/20">
                      <div className="flex flex-col h-full justify-between">
                         <div>
-                           <div className="w-14 h-14 bg-indigo-600/20 rounded-2xl flex items-center justify-center text-indigo-400 mb-6 border border-indigo-500/30">
+                           <div className="w-14 h-14 bg-violet-600/20 rounded-2xl flex items-center justify-center text-violet-400 mb-6 border border-violet-500/30">
                               <Cpu size={28} fill="currentColor" />
                            </div>
                            <h3 className="text-2xl font-black text-white leading-tight mb-3">AI Cluster Prediction</h3>
-                           <p className="text-slate-500 text-sm leading-relaxed">System neural network suggests <span className="text-indigo-400 font-black">8.4%</span> additional overhead optimization with current node configurations.</p>
+                           <p className="text-slate-500 text-sm leading-relaxed">System neural network suggests <span className="text-violet-400 font-black">8.4%</span> additional overhead optimization with current node configurations.</p>
                         </div>
                         <div className="space-y-4 pt-8">
                            <div className="flex justify-between items-end mb-2">
                               <span className="text-[10px] uppercase font-black tracking-widest text-slate-500">Node Entropy</span>
                               <span className="text-lg font-black text-white">82%</span>
                            </div>
-                           <div className="h-2.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                           <div className="h-2.5 w-full bg-white rounded-full overflow-hidden">
                               <motion.div 
                                 initial={{ width: 0 }}
                                 animate={{ width: '82%' }}
                                 transition={{ duration: 1.5, ease: "easeOut" }}
-                                className="h-full bg-indigo-500 rounded-full shadow-[0_0_15px_rgba(79,70,229,0.5)]"
+                                className="h-full bg-violet-500 rounded-full shadow-[0_0_15px_rgba(79,70,229,0.5)]"
                               ></motion.div>
                            </div>
                         </div>
@@ -204,19 +204,19 @@ export const AnalyticsHub = () => {
 
             {/* Detailed Metrics Table */}
             <GlassCard className="p-0 overflow-hidden border-slate-800">
-               <div className="p-8 border-b border-slate-800 flex justify-between items-center bg-slate-900/20">
+               <div className="p-8 border-b border-slate-800 flex justify-between items-center bg-white/20">
                   <h2 className="text-xl font-black text-white uppercase tracking-tighter flex items-center gap-3">
-                     <Activity className="text-indigo-500" />
+                     <Activity className="text-violet-500" />
                      Workflow Performance Matrix
                   </h2>
-                  <div className="p-2.5 bg-slate-800 rounded-xl text-slate-400 hover:text-white cursor-pointer transition-all">
+                  <div className="p-2.5 bg-white rounded-xl text-slate-400 hover:text-white cursor-pointer transition-all">
                      <MoreVertical size={18} />
                   </div>
                </div>
                <div className="w-full overflow-x-auto">
                   <table className="w-full text-left">
                      <thead>
-                        <tr className="bg-slate-900/50 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-800">
+                        <tr className="bg-white/50 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-800">
                            <th className="px-8 py-5">Process Identity</th>
                            <th className="px-8 py-5">Avg Cycle</th>
                            <th className="px-8 py-5">Reliability</th>
@@ -231,10 +231,10 @@ export const AnalyticsHub = () => {
                              initial={{ opacity: 0 }}
                              animate={{ opacity: 1 }}
                              transition={{ delay: i * 0.1 }}
-                             className="hover:bg-slate-800/30 transition-all group cursor-pointer"
+                             className="hover:bg-white/30 transition-all group cursor-pointer"
                            >
-                              <td className="px-8 py-6 font-black text-white group-hover:text-indigo-400 transition-colors uppercase tracking-tight text-sm flex items-center gap-3">
-                                 <div className={`w-1.5 h-1.5 rounded-full ${i === 2 ? 'bg-amber-500' : 'bg-indigo-500'}`}></div>
+                              <td className="px-8 py-6 font-black text-white group-hover:text-violet-400 transition-colors uppercase tracking-tight text-sm flex items-center gap-3">
+                                 <div className={`w-1.5 h-1.5 rounded-full ${i === 2 ? 'bg-amber-500' : 'bg-violet-500'}`}></div>
                                  {name}
                               </td>
                               <td className="px-8 py-6 text-slate-400 font-bold font-mono text-xs italic">{(3.2 + i * 0.4).toFixed(1)} hrs</td>
@@ -245,12 +245,12 @@ export const AnalyticsHub = () => {
                                  </div>
                               </td>
                               <td className="px-8 py-6">
-                                 <div className={`px-4 py-1.5 rounded-lg font-black text-[10px] inline-block border ${i === 2 ? 'bg-amber-500/10 border-amber-500/20 text-amber-500' : 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'}`}>
+                                 <div className={`px-4 py-1.5 rounded-lg font-black text-[10px] inline-block border ${i === 2 ? 'bg-amber-500/10 border-amber-500/20 text-amber-500' : 'bg-violet-500/10 border-violet-500/20 text-violet-400'}`}>
                                     {i === 2 ? 'REQUIRES ATTENTION' : 'A+ OPTIMIZED'}
                                  </div>
                               </td>
                               <td className="px-8 py-6 text-right">
-                                 <button className="text-indigo-400 font-black text-[10px] hover:text-white transition-all uppercase tracking-widest flex items-center gap-1 ml-auto">
+                                 <button className="text-violet-400 font-black text-[10px] hover:text-white transition-all uppercase tracking-widest flex items-center gap-1 ml-auto">
                                    Inspect <ChevronRight size={12} />
                                  </button>
                               </td>
@@ -263,3 +263,5 @@ export const AnalyticsHub = () => {
         </div>
     );
 };
+
+

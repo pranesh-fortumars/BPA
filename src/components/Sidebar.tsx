@@ -22,7 +22,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 
 const menuItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard', color: 'text-indigo-500' },
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard', color: 'text-violet-500' },
   { icon: Workflow, label: 'Orchestration Studio', path: '/builder', color: 'text-purple-500' },
   { icon: Bot, label: 'AI Agent Fleets', path: '/agents', color: 'text-emerald-500' },
   { icon: FileText, label: 'Neural Documents', path: '/documents', color: 'text-amber-500' },
@@ -31,7 +31,7 @@ const menuItems = [
 ];
 
 const analyticItems = [
-  { icon: BarChart3, label: 'Process Intelligence', path: '/analytics', color: 'text-indigo-400' },
+  { icon: BarChart3, label: 'Process Intelligence', path: '/analytics', color: 'text-violet-400' },
   { icon: Layers, label: 'Departmental', path: '/departments', color: 'text-slate-400' },
 ];
 
@@ -65,12 +65,12 @@ export const Sidebar = () => {
       initial="expanded"
       animate={isCollapsed ? "collapsed" : "expanded"}
       variants={containerVariants}
-      className="fixed left-0 top-0 h-screen bg-white border-r border-slate-200 text-slate-600 flex flex-col z-50 transition-all duration-300 ease-in-out shadow-lg"
+      className="fixed left-0 top-0 h-screen bg-white border-r border-slate-100 text-slate-600 flex flex-col z-50 transition-all duration-300 ease-in-out"
     >
       {/* Brand area */}
-      <div className="h-20 flex items-center px-6 relative border-b border-slate-100">
+      <div className="h-20 flex items-center px-6 relative border-b border-slate-50">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/20 flex-shrink-0">
+          <div className="w-10 h-10 bg-violet-600 rounded-xl flex items-center justify-center shadow-lg shadow-violet-600/20 flex-shrink-0">
             <Zap className="text-white w-6 h-6 fill-current" />
           </div>
           <AnimatePresence>
@@ -81,7 +81,7 @@ export const Sidebar = () => {
                 exit={{ opacity: 0, x: -10 }}
                 className="font-bold text-xl tracking-tight text-slate-900 whitespace-nowrap"
               >
-                BPA <span className="text-indigo-600">PRO</span>
+                BPA <span className="text-violet-600">PRO</span>
               </motion.span>
             )}
           </AnimatePresence>
@@ -89,7 +89,7 @@ export const Sidebar = () => {
         
         <button 
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-7 w-6 h-6 bg-white rounded-full flex items-center justify-center text-slate-400 border border-slate-200 shadow-md hover:text-indigo-600 transition-colors z-50"
+          className="absolute -right-3 top-7 w-6 h-6 bg-white rounded-full flex items-center justify-center text-slate-400 border border-slate-200 shadow-md hover:text-violet-600 transition-colors z-50"
         >
           {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
         </button>
@@ -142,8 +142,8 @@ export const Sidebar = () => {
 
       {/* User profile & Footer */}
       <div className="p-4 border-t border-slate-100">
-        <div className={`flex items-center gap-3 p-2 rounded-xl transition-colors hover:bg-slate-50 cursor-pointer ${isCollapsed ? 'justify-center' : ''}`}>
-          <div className="w-10 h-10 rounded-full border-2 border-indigo-500/10 overflow-hidden bg-slate-100 flex-shrink-0">
+        <div className={`flex items-center gap-3 p-2 rounded-xl transition-colors hover:bg-white cursor-pointer ${isCollapsed ? 'justify-center' : ''}`}>
+          <div className="w-10 h-10 rounded-full border-2 border-violet-500/10 overflow-hidden bg-white flex-shrink-0">
              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
           </div>
           {!isCollapsed && (
@@ -180,7 +180,7 @@ const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, color = "", pat
       href={path}
       className={`
         group relative flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-all duration-200
-        ${isActive ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/20' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/80'}
+        ${isActive ? 'bg-violet-600 text-white shadow-xl shadow-violet-600/20' : 'text-slate-500 hover:text-slate-900 hover:bg-white/80'}
         ${isCollapsed ? 'justify-center' : ''}
       `}
     >
@@ -194,10 +194,13 @@ const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, color = "", pat
 
       {/* Tooltip for collapsed view */}
       {isCollapsed && (
-        <div className="absolute left-full ml-6 px-3 py-1.5 bg-slate-900 text-white rounded-md text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl whitespace-nowrap z-50">
+        <div className="absolute left-full ml-6 px-3 py-1.5 bg-white text-white rounded-md text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl whitespace-nowrap z-50">
           {label}
         </div>
       )}
     </a>
   );
 };
+
+
+

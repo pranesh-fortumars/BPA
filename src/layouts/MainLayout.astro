@@ -10,7 +10,7 @@ const { title = "BPA Pro - Enterprise Automation", isLanding = false } = Astro.p
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content="Enterprise-grade Business Process Automation platform for corporate efficiency." />
@@ -22,16 +22,16 @@ const { title = "BPA Pro - Enterprise Automation", isLanding = false } = Astro.p
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 	</head>
-	<body class="bg-slate-950 overflow-x-hidden antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+	<body class="bg-white overflow-x-hidden antialiased selection:bg-violet-100 selection:text-violet-900">
     <slot />
 	</body>
 </html>
 
 <style is:global>
 	:root {
-		--accent: 79, 70, 229;
-		--accent-light: 129, 140, 248;
-		--accent-dark: 49, 46, 129;
+		--accent: 124, 58, 237;
+		--accent-light: 167, 139, 250;
+		--accent-dark: 109, 40, 217;
 		--accent-gradient: linear-gradient(
 			45deg,
 			rgb(var(--accent)),
@@ -40,6 +40,8 @@ const { title = "BPA Pro - Enterprise Automation", isLanding = false } = Astro.p
 		);
 	}
 	html {
-		background: #020617;
+		background: #ffffff;
+      color: #0f172a;
 	}
 </style>
+

@@ -4,21 +4,31 @@
 
 :root {
   --foreground-rgb: 15, 23, 42;
-  --background-start-rgb: 243, 244, 246;
-  --background-end-rgb: 248, 250, 252;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
   
-  --glass-bg: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(0, 0, 0, 0.05);
-  --glass-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  /* Amethyst Enterprise Primary */
+  --primary-rgb: 124, 58, 237; /* violet-600 */
+  --primary-accent: 139, 92, 246; /* violet-500 */
+  
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.04);
+  --glass-shadow: 0 4px 30px -5px rgba(0, 0, 0, 0.03), 0 10px 20px -5px rgba(0, 0, 0, 0.02);
 }
 
-[data-theme='dark'] {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 15, 23, 42;
-  --background-end-rgb: 2, 6, 23;
+/* Pure White Theme Lockdown */
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
   
-  --glass-bg: rgba(15, 23, 42, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  /* Amethyst Enterprise Primary */
+  --primary-rgb: 124, 58, 237; /* violet-600 */
+  --primary-accent: 139, 92, 246; /* violet-500 */
+  
+  --glass-bg: rgba(255, 255, 255, 1);
+  --glass-border: rgba(0, 0, 0, 0.04);
+  --glass-shadow: 0 4px 30px -5px rgba(0, 0, 0, 0.03), 0 10px 20px -5px rgba(0, 0, 0, 0.02);
 }
 
 body {

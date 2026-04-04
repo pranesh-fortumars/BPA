@@ -37,15 +37,15 @@ import {
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-10">
         {/* Document Ingestion Stream */}
         <div class="xl:col-span-2 space-y-8">
-            <div class="bg-slate-900/50 border border-slate-800 rounded-[3rem] overflow-hidden shadow-2xl">
-                 <div class="p-8 border-b border-slate-800 flex justify-between items-center bg-slate-950/20">
+            <div class="bg-white/50 border border-slate-800 rounded-[3rem] overflow-hidden shadow-2xl">
+                 <div class="p-8 border-b border-slate-800 flex justify-between items-center bg-white/20">
                     <div class="flex items-center gap-4">
                        <Database className="text-slate-500" />
                        <h2 class="text-xl font-black text-white uppercase tracking-tighter">Ingestion Queue</h2>
                     </div>
                     <div class="flex gap-2">
                        {['In-Review', 'Validated', 'Automated'].map(f => (
-                          <span class="px-4 py-1.5 bg-slate-800 text-slate-400 text-[9px] font-black uppercase tracking-widest rounded-lg border border-slate-700">{f}</span>
+                          <span class="px-4 py-1.5 bg-white text-slate-400 text-[9px] font-black uppercase tracking-widest rounded-lg border border-slate-700">{f}</span>
                        ))}
                     </div>
                  </div>
@@ -66,10 +66,10 @@ import {
                                 { name: 'Finance_Audit_Alpha_Rpt.pdf', size: '12.8 MB', conf: 99.1, state: 'Validated', type: 'Audit' },
                                 { name: 'PO_Requisition_312.pdf', size: '412 KB', conf: 94.4, state: 'Automated', type: 'Purchase Order' },
                             ].map(doc => (
-                                <tr class="hover:bg-slate-800/30 transition-all cursor-pointer group">
+                                <tr class="hover:bg-white/30 transition-all cursor-pointer group">
                                     <td class="px-6 py-8">
                                        <div class="flex items-center gap-4">
-                                          <div class="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-400 group-hover:text-purple-400 transition-colors">
+                                          <div class="w-12 h-12 rounded-xl bg-white border border-slate-800 flex items-center justify-center text-slate-400 group-hover:text-purple-400 transition-colors">
                                              <FileText size={20} />
                                           </div>
                                           <div>
@@ -80,7 +80,7 @@ import {
                                     </td>
                                     <td class="px-6 py-8">
                                        <div class="flex items-center gap-4">
-                                          <div class="w-24 h-2 bg-slate-950 rounded-full overflow-hidden shrink-0 border border-white/5">
+                                          <div class="w-24 h-2 bg-white rounded-full overflow-hidden shrink-0 border border-white/5">
                                              <div class={`h-full ${doc.conf > 98 ? 'bg-emerald-500' : 'bg-purple-500'}`} style={{ width: `${doc.conf}%` }}></div>
                                           </div>
                                           <span class="text-sm font-black text-white italic">{doc.conf}%</span>
@@ -90,7 +90,7 @@ import {
                                        <span class={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest border border-slate-700/50 ${doc.state === 'Automated' ? 'text-emerald-400 bg-emerald-500/5' : 'text-amber-400 bg-amber-500/5'}`}>{doc.state}</span>
                                     </td>
                                     <td class="px-6 py-8 text-right">
-                                       <button class="p-2.5 bg-slate-800 text-slate-400 rounded-xl hover:text-white transition-all"><ArrowUpRight size={18} /></button>
+                                       <button class="p-2.5 bg-white text-slate-400 rounded-xl hover:text-white transition-all"><ArrowUpRight size={18} /></button>
                                     </td>
                                 </tr>
                             ))}
@@ -115,7 +115,7 @@ import {
                            { field: 'Due Date', value: '2026-04-18', conf: 100 },
                            { field: 'Tax ID (GST)', value: 'GST-9412-X', conf: 98.4 },
                         ].map(f => (
-                           <div class="p-4 bg-slate-950 h-20 border border-slate-800 rounded-2xl flex justify-between items-center group-hover:border-purple-500/30 transition-all">
+                           <div class="p-4 bg-white h-20 border border-slate-800 rounded-2xl flex justify-between items-center group-hover:border-purple-500/30 transition-all">
                               <div>
                                  <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest leading-none mb-1">{f.field}</p>
                                  <p class="text-sm font-black text-white">{f.value}</p>
@@ -126,13 +126,13 @@ import {
                            </div>
                         ))}
                      </div>
-                     <div class="h-full bg-slate-950 border border-slate-800 rounded-[2rem] p-8 flex flex-col justify-center gap-6">
-                        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
-                           <div class="h-full w-full bg-indigo-600 shadow-[0_0_15px_#6366f1]"></div>
+                     <div class="h-full bg-white border border-slate-800 rounded-[2rem] p-8 flex flex-col justify-center gap-6">
+                        <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                           <div class="h-full w-full bg-violet-600 shadow-[0_0_15px_#6366f1]"></div>
                         </div>
                         <p class="text-xs text-slate-500 font-medium leading-relaxed">System has automatically mapped <span class="text-purple-400 font-black">4 core fields</span> and verified against ERP purchase orders. Proceed with automated routing to Finance Approval Board?</p>
                         <div class="flex gap-2">
-                           <button class="px-6 py-2.5 bg-slate-800 rounded-xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-slate-700 transition-all">Inspect OCR</button>
+                           <button class="px-6 py-2.5 bg-white rounded-xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-slate-700 transition-all">Inspect OCR</button>
                            <button class="px-6 py-2.5 bg-purple-600 rounded-xl text-[10px] font-black text-white uppercase tracking-widest hover:bg-purple-500 transition-all shadow-xl shadow-purple-600/20">Route Automaticaly</button>
                         </div>
                      </div>
@@ -143,7 +143,7 @@ import {
 
         {/* Feature Sidebar */}
         <div class="space-y-8">
-            <div class="bg-slate-900/50 border border-slate-800 p-8 rounded-[3rem] space-y-8">
+            <div class="bg-white/50 border border-slate-800 p-8 rounded-[3rem] space-y-8">
                 <h3 class="text-lg font-black text-white uppercase tracking-tighter flex items-center gap-3">
                    <ShieldCheck className="text-emerald-500" />
                    Automation Purity
@@ -160,7 +160,7 @@ import {
                             <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">{item.label}</span>
                             <span class="text-xs font-black text-white italic">{item.status}</span>
                          </div>
-                         <div class="h-1 w-full bg-slate-950 rounded-full overflow-hidden">
+                         <div class="h-1 w-full bg-white rounded-full overflow-hidden">
                             <div class="h-full bg-emerald-500" style={{ width: `${item.val}%` }}></div>
                          </div>
                       </div>
@@ -168,18 +168,18 @@ import {
                 </div>
             </div>
 
-            <div class="bg-indigo-600/5 border border-indigo-500/20 p-8 rounded-[3rem] space-y-6">
+            <div class="bg-violet-600/5 border border-violet-500/20 p-8 rounded-[3rem] space-y-6">
                 <div class="flex items-center gap-4">
-                   <Zap className="text-indigo-400" size={24} />
+                   <Zap className="text-violet-400" size={24} />
                    <h3 class="text-md font-black text-white uppercase tracking-tight">Cycle Speed Improvement</h3>
                 </div>
                 <p class="text-xs text-slate-500 font-medium leading-relaxed">Corporate ingestion cycle time has been reduced by <span class="text-emerald-400 font-black">94.2%</span> through autonomous document processing and neural OCR mapping.</p>
-                <div class="p-4 bg-slate-950 border border-indigo-500/10 rounded-2xl flex items-center justify-between">
+                <div class="p-4 bg-white border border-violet-500/10 rounded-2xl flex items-center justify-between">
                    <span class="text-[10px] font-black text-slate-600 uppercase">Legacy Time</span>
                    <span class="text-sm font-black text-slate-500 line-through">14.2 min</span>
                 </div>
-                <div class="p-4 bg-indigo-600/20 border border-indigo-500/30 rounded-2xl flex items-center justify-between shadow-xl shadow-indigo-600/10">
-                   <span class="text-[10px] font-black text-indigo-400 uppercase">Neural Time</span>
+                <div class="p-4 bg-violet-600/20 border border-violet-500/30 rounded-2xl flex items-center justify-between shadow-xl shadow-violet-600/10">
+                   <span class="text-[10px] font-black text-violet-400 uppercase">Neural Time</span>
                    <span class="text-sm font-black text-white">412 ms</span>
                 </div>
             </div>
@@ -187,3 +187,5 @@ import {
     </div>
   </div>
 </DashboardLayout>
+
+

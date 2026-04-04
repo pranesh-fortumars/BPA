@@ -36,10 +36,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // --- Advanced Custom Node Types ---
 const CustomNode = ({ data }: any) => (
-  <div className={`p-4 rounded-2xl bg-slate-950 border-2 ${data.type === 'Trigger' ? 'border-indigo-500/30' : data.type === 'AI' ? 'border-purple-500/30 shadow-[0_0_15px_rgba(168,85,247,0.1)]' : 'border-slate-800'} shadow-2xl min-w-[200px] group transition-all hover:border-indigo-500/50`}>
-    <Handle type="target" position={Position.Top} className="!bg-indigo-500 !w-2.5 !h-2.5" />
+  <div className={`p-4 rounded-2xl bg-white border-2 ${data.type === 'Trigger' ? 'border-violet-500/30' : data.type === 'AI' ? 'border-purple-500/30 shadow-[0_0_15px_rgba(168,85,247,0.1)]' : 'border-slate-800'} shadow-2xl min-w-[200px] group transition-all hover:border-violet-500/50`}>
+    <Handle type="target" position={Position.Top} className="!bg-violet-500 !w-2.5 !h-2.5" />
     <div className="flex items-center gap-3 mb-2">
-      <div className={`p-2 rounded-lg bg-slate-900 ${data.type === 'Trigger' ? 'text-indigo-400' : data.type === 'AI' ? 'text-purple-400' : 'text-slate-400'}`}>
+      <div className={`p-2 rounded-lg bg-white ${data.type === 'Trigger' ? 'text-violet-400' : data.type === 'AI' ? 'text-purple-400' : 'text-slate-400'}`}>
         <data.icon size={18} />
       </div>
       <div>
@@ -56,7 +56,7 @@ const CustomNode = ({ data }: any) => (
        </div>
     )}
 
-    <Handle type="source" position={Position.Bottom} className="!bg-indigo-500 !w-2.5 !h-2.5" />
+    <Handle type="source" position={Position.Bottom} className="!bg-violet-500 !w-2.5 !h-2.5" />
   </div>
 );
 
@@ -90,7 +90,7 @@ const initialNodes = [
 ];
 
 const initialEdges = [
-  { id: 'e1-2', source: '1', target: '2', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#6366f1' } }
+  { id: 'e1-2', source: '1', target: '2', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#8b5cf6' } }
 ];
 
 export const WorkflowBuilder = () => {
@@ -131,9 +131,9 @@ export const WorkflowBuilder = () => {
       ];
       
       const generatedEdges = [
-        { id: 'gae1', source: 'ai-1', target: 'ai-2', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#a855f7' } },
-        { id: 'gae2', source: 'ai-2', target: 'ai-3', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#a855f7' } },
-        { id: 'gae3', source: 'ai-3', target: 'ai-4', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#a855f7' } },
+        { id: 'gae1', source: 'ai-1', target: 'ai-2', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#8b5cf6' } },
+        { id: 'gae2', source: 'ai-2', target: 'ai-3', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#8b5cf6' } },
+        { id: 'gae3', source: 'ai-3', target: 'ai-4', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#8b5cf6' } },
       ];
 
       setNodes(generatedNodes);
@@ -149,25 +149,25 @@ export const WorkflowBuilder = () => {
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-slate-900/50 border border-slate-800 p-4 rounded-3xl flex items-center gap-4 backdrop-blur-md"
+        className="bg-white/50 border border-slate-800 p-4 rounded-3xl flex items-center gap-4 backdrop-blur-md"
       >
-          <div className="w-12 h-12 bg-purple-600/20 rounded-2xl flex items-center justify-center text-purple-400 border border-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+          <div className="w-12 h-12 bg-violet-600/20 rounded-2xl flex items-center justify-center text-violet-400 border border-violet-500/20 shadow-[0_0_15px_rgba(124,58,237,0.1)]">
              <Bot size={28} />
           </div>
           <div className="flex-1 relative">
-             <Sparkles className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400/50 w-4 h-4" />
+             <Sparkles className="absolute left-4 top-1/2 -translate-y-1/2 text-violet-400/50 w-4 h-4" />
              <input 
                type="text" 
                placeholder="Describe your workflow (e.g., 'Build an automated invoice approval flow...')" 
                value={aiPrompt}
                onChange={(e) => setAiPrompt(e.target.value)}
-               className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-32 py-3.5 text-sm text-white focus:outline-none focus:border-purple-500/50 transition-all placeholder:text-slate-600"
+               className="w-full bg-white border border-slate-800 rounded-2xl pl-12 pr-32 py-3.5 text-sm text-white focus:outline-none focus:border-violet-500/50 transition-all placeholder:text-slate-600"
                onKeyDown={(e) => e.key === 'Enter' && handleAiGeneration()}
              />
              <button 
                 onClick={handleAiGeneration}
                 disabled={isGenerating}
-                className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-900/50 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all h-[calc(100%-8px)] flex items-center gap-2"
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2 bg-violet-600 hover:bg-violet-500 disabled:bg-violet-900/50 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all h-[calc(100%-8px)] flex items-center gap-2"
              >
                 {isGenerating ? <RefreshCw className="animate-spin w-3 h-3" /> : <Sparkles size={14} />}
                 {isGenerating ? 'Synthesizing...' : 'AI Generate'}
@@ -175,7 +175,7 @@ export const WorkflowBuilder = () => {
           </div>
       </motion.div>
 
-      <div className="flex-1 rounded-3xl border border-slate-800 bg-slate-900/50 overflow-hidden relative group">
+      <div className="flex-1 rounded-3xl border border-slate-800 bg-white/50 overflow-hidden relative group">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -186,17 +186,17 @@ export const WorkflowBuilder = () => {
           fitView
         >
           <Background color="#1e293b" gap={20} variant="dots" />
-          <Controls className="!bg-slate-800 !border-slate-700 !fill-white shadow-2xl" />
+          <Controls className="!bg-white !border-slate-700 !fill-white shadow-2xl" />
           <MiniMap 
-              className="!bg-slate-900/90 !border-slate-800 !rounded-2xl" 
+              className="!bg-white/90 !border-slate-800 !rounded-2xl" 
               maskColor="rgba(15, 23, 42, 0.6)"
-              nodeColor={(n: any) => n.data.type === 'AI' ? '#a855f7' : '#6366f1'}
+              nodeColor={(n: any) => n.data.type === 'AI' ? '#8b5cf6' : '#7c3aed'}
           />
           
           <Panel position="top-right" className="flex gap-2">
              <button 
                onClick={() => addNode('AI')}
-               className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-xl text-xs font-bold text-white shadow-xl shadow-purple-600/20 transition-all active:scale-95"
+               className="flex items-center gap-2 px-4 py-2 bg-violet-600 hover:bg-violet-500 rounded-xl text-xs font-bold text-white shadow-xl shadow-violet-600/20 transition-all active:scale-95"
              >
                 <Sparkles size={16} /> AI Logic
              </button>
@@ -208,7 +208,7 @@ export const WorkflowBuilder = () => {
              </button>
              <button 
                onClick={() => alert('Workflow configuration saved.')}
-               className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white border border-slate-700 transition-all active:scale-95"
+               className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-slate-700 rounded-xl text-xs font-bold text-white border border-slate-700 transition-all active:scale-95"
              >
                 <Save size={16} /> Save
              </button>
@@ -216,7 +216,7 @@ export const WorkflowBuilder = () => {
 
           <Panel position="top-left">
              <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 px-4 py-3 bg-slate-950/80 backdrop-blur-md rounded-xl border border-slate-800 text-xs text-white">
+                <div className="flex items-center gap-2 px-4 py-3 bg-white/80 backdrop-blur-md rounded-xl border border-slate-800 text-xs text-white">
                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
                    AI Agent Feedback: <span className="text-emerald-400 font-black ml-1">Live Efficiency 98.4%</span>
                 </div>
@@ -229,9 +229,9 @@ export const WorkflowBuilder = () => {
         </ReactFlow>
 
         {/* Node Library Sidebar */}
-        <div className="absolute right-6 top-24 bottom-6 w-20 flex flex-col gap-4 py-6 bg-slate-950/80 backdrop-blur-md rounded-2xl border border-slate-800 items-center overflow-y-auto z-50">
+        <div className="absolute right-6 top-24 bottom-6 w-20 flex flex-col gap-4 py-6 bg-white/80 backdrop-blur-md rounded-2xl border border-slate-800 items-center overflow-y-auto z-50">
            <PanelIconButton icon={Plus} label="Action" onClick={() => addNode('Action')} />
-           <div className="w-8 h-[1px] bg-slate-800 mx-auto"></div>
+           <div className="w-8 h-[1px] bg-white mx-auto"></div>
            <PanelIconButton icon={Sparkles} label="AI Node" onClick={() => addNode('AI')} />
            <PanelIconButton icon={Cpu} label="Agent" onClick={() => addNode('Agent')} />
            <PanelIconButton icon={Clock} label="Trigger" onClick={() => addNode('Trigger')} />
@@ -256,11 +256,13 @@ interface PanelIconButtonProps {
 const PanelIconButton = ({ icon: Icon, label, onClick }: PanelIconButtonProps) => (
   <button 
     onClick={onClick}
-    className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all"
+    className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-white border border-slate-800 text-slate-400 hover:text-white hover:border-violet-500/50 hover:bg-violet-500/5 transition-all"
   >
     <Icon size={20} />
-    <div className="absolute right-full mr-4 px-2 py-1 rounded bg-slate-800 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700 z-[100]">
+    <div className="absolute right-full mr-4 px-2 py-1 rounded bg-white text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700 z-[100]">
         Add {label}
     </div>
   </button>
 );
+
+

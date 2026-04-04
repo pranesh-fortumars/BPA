@@ -12,16 +12,16 @@ const { title, activeDept } = Astro.props;
 ---
 
 <MainLayout title={title}>
-  <div class="flex min-h-screen bg-[#f3f4f6]">
+  <div class="flex min-h-screen bg-white">
     <Sidebar client:load />
     
     <div class="flex-1 transition-all duration-300 ml-[280px]">
       <!-- Topbar -->
-      <header class="h-20 flex items-center justify-between px-8 bg-white/70 backdrop-blur-3xl border-b border-slate-200/50 sticky top-0 z-40 shadow-sm">
+      <header class="h-20 flex items-center justify-between px-8 bg-white/40 backdrop-blur-3xl border-b border-slate-100 sticky top-0 z-40">
         <div class="flex items-center gap-4">
           <h2 class="text-xl font-black text-slate-900 uppercase tracking-tighter">{title}</h2>
           {activeDept && (
-            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase tracking-widest border border-indigo-100">
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-600 text-[10px] font-black uppercase tracking-widest border border-violet-100">
               {activeDept}
             </span>
           )}
@@ -29,7 +29,7 @@ const { title, activeDept } = Astro.props;
         
         <div class="flex items-center gap-6">
           <!-- Search Bar -->
-          <div class="hidden lg:flex items-center px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus-within:border-indigo-500/50 focus-within:bg-white transition-all w-80 shadow-inner">
+          <div class="hidden lg:flex items-center px-4 py-2 bg-white border border-slate-200 rounded-xl focus-within:border-violet-500/50 focus-within:bg-white transition-all w-80 shadow-inner">
             <Search className="text-slate-400 w-4 h-4 mr-3" />
             <input 
               type="text" 
@@ -39,11 +39,11 @@ const { title, activeDept } = Astro.props;
           </div>
 
           <div class="flex items-center gap-2">
-             <button class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-50 transition-all relative">
+             <button class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-white transition-all relative">
                 <Bell size={18} />
                 <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-rose-500 border-2 border-white shadow-[0_0_8px_#f43f5e]"></span>
              </button>
-             <button class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-50 transition-all">
+             <button class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-white transition-all">
                 <MessageSquare size={18} />
              </button>
           </div>
@@ -53,7 +53,7 @@ const { title, activeDept } = Astro.props;
                 <p class="text-[10px] font-black text-slate-900 uppercase tracking-widest leading-none mb-1">Praneeth Kumar</p>
                 <p class="text-[9px] text-slate-400 font-black uppercase tracking-widest leading-none">Super Admin</p>
              </div>
-             <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-lg shadow-slate-900/10">
+             <div class="w-10 h-10 rounded-xl bg-violet-600 flex items-center justify-center text-white shadow-lg shadow-violet-600/20">
                 <User size={18} />
              </div>
           </div>
@@ -73,3 +73,6 @@ const { title, activeDept } = Astro.props;
      margin-left: 88px;
   }
 </style>
+
+
+
