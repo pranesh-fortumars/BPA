@@ -12,21 +12,32 @@ import {
   ShieldCheck,
   Zap,
   Briefcase,
-  HelpCircle
+  HelpCircle,
+  Bot,
+  FileText,
+  Network,
+  Layers,
+  ClipboardList
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard', color: 'text-indigo-500' },
-  { icon: Workflow, label: 'Workflow Engine', path: '/builder', color: 'text-blue-500' },
-  { icon: CheckSquare, label: 'My Tasks', path: '/tasks', color: 'text-emerald-500' },
-  { icon: BarChart3, label: 'Analytics', path: '/analytics', color: 'text-amber-500' },
-  { icon: Users, label: 'Organization', path: '/organization', color: 'text-rose-500' },
-  { icon: Briefcase, label: 'Departmental', path: '/departments', color: 'text-purple-500' },
+  { icon: Workflow, label: 'Orchestration Studio', path: '/builder', color: 'text-purple-500' },
+  { icon: Bot, label: 'AI Agent Fleets', path: '/agents', color: 'text-emerald-500' },
+  { icon: FileText, label: 'Neural Documents', path: '/documents', color: 'text-amber-500' },
+  { icon: Network, label: 'Integration Hub', path: '/integrations', color: 'text-rose-500' },
+  { icon: CheckSquare, label: 'My Tasks', path: '/tasks', color: 'text-blue-500' },
+];
+
+const analyticItems = [
+  { icon: BarChart3, label: 'Process Intelligence', path: '/analytics', color: 'text-indigo-400' },
+  { icon: Layers, label: 'Departmental', path: '/departments', color: 'text-slate-400' },
 ];
 
 const adminItems = [
   { icon: ShieldCheck, label: 'Security & Access', path: '/security' },
+  { icon: ClipboardList, label: 'Compliance Audit', path: '/audit' },
   { icon: Settings, label: 'System Settings', path: '/settings' },
 ];
 
@@ -92,6 +103,21 @@ export const Sidebar = () => {
         </div>
 
         <div className="pt-4 border-t border-slate-800/50 mt-4">
+          {!isCollapsed && <p className="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Intelligence</p>}
+          <div className="space-y-1">
+            {analyticItems.map((item) => (
+              <SidebarItem 
+                key={item.label}
+                {...item}
+                isActive={activeItem === item.label}
+                isCollapsed={isCollapsed}
+                onClick={() => setActiveItem(item.label)}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-4 border-t border-slate-800/50 mt-4">
           {!isCollapsed && <p className="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Governance</p>}
           <div className="space-y-1">
             {adminItems.map((item) => (
@@ -116,7 +142,7 @@ export const Sidebar = () => {
           {!isCollapsed && (
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-white truncate">Praneeth Kumar</p>
-              <p className="text-xs text-slate-500 truncate">HR Manager</p>
+              <p className="text-xs text-slate-500 truncate">HQ Admin</p>
             </div>
           )}
         </div>
@@ -138,9 +164,10 @@ interface SidebarItemProps {
   isCollapsed: boolean;
   onClick: () => void;
   color?: string;
+  path?: string;
 }
 
-const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color = "", path = "#" }: SidebarItemProps & { path?: string }) => {
+const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color = "", path = "#" }: SidebarItemProps) => {
   return (
     <a
       href={path}

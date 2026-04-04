@@ -1,0 +1,141 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { 
+  ClipboardList, 
+  History, 
+  Lock, 
+  ShieldCheck, 
+  Search, 
+  Filter, 
+  Download, 
+  AlertTriangle,
+  UserCheck,
+  Globe,
+  Database,
+  ArrowRight
+} from 'lucide-react';
+---
+
+<DashboardLayout title="Compliance & Global Audit Trail">
+  <div class="space-y-12 pb-32">
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10">
+        <div>
+            <div class="flex items-center gap-4 mb-4">
+               <div class="p-3 bg-emerald-600/10 border border-emerald-500/20 rounded-2xl text-emerald-400">
+                  <ClipboardList size={32} />
+               </div>
+               <h1 class="text-4xl font-black text-white uppercase tracking-tighter">Global Audit Sovereignty</h1>
+            </div>
+            <p class="text-slate-500 text-lg font-medium max-w-2xl">Immutable ledger for enterprise governance, departmental traceability, and real-time compliance monitoring across all neural nodes.</p>
+        </div>
+        <div class="flex gap-4">
+            <button class="px-8 py-4 bg-slate-900 border border-slate-800 text-white rounded-[2rem] font-black uppercase tracking-widest text-[10px] shadow-2xl flex items-center gap-3 transition-all hover:bg-slate-800">
+                <History size={14} /> Full Rollback History
+            </button>
+            <button class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-[2rem] font-black uppercase tracking-widest text-xs shadow-2xl flex items-center gap-3 transition-all active:scale-95 group">
+                <Download size={20} class="group-hover:translate-y-1 transition-transform" /> 
+                Export Forensic Report
+            </button>
+        </div>
+    </div>
+
+    {/* Compliance Pulse */}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {[
+            { label: 'Audit Purity', val: '99.98%', icon: ShieldCheck, color: 'text-emerald-400' },
+            { label: 'IP Trace Match', val: '100%', icon: Globe, color: 'text-indigo-400' },
+            { label: 'Ledger Blocks', val: '14.2M', icon: Database, color: 'text-purple-400' },
+            { label: 'SLA Deviations', val: '0.02%', icon: AlertTriangle, color: 'text-rose-400' },
+        ].map(stat => (
+            <div class="bg-slate-900/50 border border-slate-800 p-8 rounded-[2.5rem] relative overflow-hidden group">
+                 <div class="flex justify-between items-start mb-6">
+                    <div class={`p-3 rounded-xl bg-slate-950 border border-slate-800 ${stat.color}`}>
+                       <stat.icon size={24} />
+                    </div>
+                    <div class="text-[10px] font-black text-slate-600 uppercase tracking-widest">Live Ledger</div>
+                 </div>
+                 <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest leading-none mb-1">{stat.label}</p>
+                 <h3 class="text-2xl font-black text-white">{stat.val}</h3>
+            </div>
+        ))}
+    </div>
+
+    {/* Immutable Event Ledger */}
+    <div class="bg-slate-900/50 border border-slate-800 rounded-[3rem] overflow-hidden shadow-2xl">
+        <div class="p-10 border-b border-slate-800 flex justify-between items-center bg-slate-950/20">
+            <div class="flex items-center gap-4">
+                <Lock className="text-indigo-500" />
+                <h2 class="text-2xl font-black text-white uppercase tracking-tighter">Immutable Event Ledger</h2>
+            </div>
+            <div class="relative group">
+               <Search class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 group-hover:text-white transition-colors" size={16} />
+               <input type="text" placeholder="Search Trace ID / IP..." class="pl-12 pr-4 py-3.5 bg-slate-950 border border-slate-800 rounded-2xl text-xs text-white focus:outline-none focus:border-indigo-500/50 transition-all w-80" />
+            </div>
+        </div>
+        <div class="w-full overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5 bg-slate-900/50">
+                        <th class="px-10 py-6">Timestamp / Trace ID</th>
+                        <th class="px-10 py-6">Orchestration Action</th>
+                        <th class="px-10 py-6">Actor Identity</th>
+                        <th class="px-10 py-6">Department</th>
+                        <th class="px-10 py-6 text-right">Ledger Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    {[
+                        { time: '2026-04-02 10:52:01', trace: 'TR-9412-A', action: 'Manager Approval Override', actor: 'Praneeth K.', dept: 'HQ Admin', status: 'Sealed' },
+                        { time: '2026-04-02 10:50:44', trace: 'TR-9411-X', action: 'API Connection Rotated', actor: 'System (AI)', dept: 'Infrastructure', status: 'Sealed' },
+                        { time: '2026-04-02 10:48:12', trace: 'TR-9410-F', action: 'Invoice Extracted (OCR)', actor: 'Neural-Bot-4', dept: 'Finance Hub', status: 'Sealed' },
+                        { time: '2026-04-02 10:45:00', trace: 'TR-9409-Q', action: 'User Access Provisioned', actor: 'Sarah J.', dept: 'Human Res', status: 'Sealed' },
+                        { time: '2026-04-02 10:42:31', trace: 'TR-9408-B', action: 'Workflow Definition Modified', actor: 'Praneeth K.', dept: 'HQ Admin', status: 'Sealed' },
+                    ].map(log => (
+                        <tr class="hover:bg-slate-800/20 transition-all cursor-pointer group">
+                            <td class="px-10 py-8">
+                               <div class="flex items-center gap-3">
+                                  <div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                                  <div class="font-mono">
+                                     <p class="text-sm font-black text-white">{log.time.split(' ')[1]}</p>
+                                     <p class="text-[10px] text-slate-600 font-bold uppercase">{log.trace}</p>
+                                  </div>
+                               </div>
+                            </td>
+                            <td class="px-10 py-8">
+                               <p class="text-sm font-black text-white uppercase tracking-tight group-hover:text-indigo-400 transition-colors">{log.action}</p>
+                               <p class="text-[10px] text-slate-500 font-medium">Policy Verification: Passed</p>
+                            </td>
+                            <td class="px-10 py-8 flex items-center gap-3">
+                               <div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-black text-white uppercase">{log.actor.split(' ').map(n => n[0]).join('')}</div>
+                               <span class="text-sm font-black text-slate-400">{log.actor}</span>
+                            </td>
+                            <td class="px-10 py-8 text-slate-500 font-black text-[10px] uppercase tracking-widest">{log.dept}</td>
+                            <td class="px-10 py-8 text-right">
+                               <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-500/5 border border-emerald-500/20 rounded-xl text-emerald-400 text-[9px] font-black uppercase tracking-widest">
+                                  <ShieldCheck size={12} /> {log.status}
+                               </div>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {/* Section: Compliance Warning */}
+    <div class="p-10 rounded-[3rem] bg-rose-500/5 border border-rose-500/20 flex flex-col md:flex-row items-center justify-between gap-10">
+       <div class="flex items-center gap-8">
+          <div class="w-20 h-20 bg-rose-600 rounded-[2rem] flex items-center justify-center shadow-2xl shadow-rose-600/30 border border-rose-500/50">
+             <AlertTriangle class="text-white" size={40} />
+          </div>
+          <div>
+             <h3 class="text-3xl font-black text-white uppercase tracking-tighter text-rose-500">Unverified Sequence Detection</h3>
+             <p class="text-slate-500 text-sm max-w-xl font-medium mt-1">Our forensic enginge detected a non-ledgered sequence in <span class="text-rose-400 font-bold">Audit Cluster Alpha</span>. Immediate verification required to maintain ISO sovereignty.</p>
+          </div>
+       </div>
+       <button class="px-10 py-4 bg-rose-600 hover:bg-rose-500 text-white rounded-2xl font-black uppercase tracking-widest text-xs shadow-2xl shadow-rose-600/30 flex items-center gap-3 transition-all">
+          Investigate Breach <ArrowRight size={20} />
+       </button>
+    </div>
+  </div>
+</DashboardLayout>

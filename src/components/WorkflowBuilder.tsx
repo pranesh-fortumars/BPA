@@ -1,70 +1,64 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import ReactFlow, { 
-  addEdge, 
   Background, 
   Controls, 
   MiniMap, 
-  Panel,
-  useNodesState,
-  useEdgesState,
-  MarkerType,
+  useNodesState, 
+  useEdgesState, 
+  addEdge,
   Handle,
-  Position
+  Position,
+  Panel,
+  MarkerType
 } from 'reactflow';
 import 'reactflow/dist/style.css';
 import { 
   Zap, 
-  Play, 
-  Pause, 
+  Clock, 
+  UserCheck, 
+  Mail, 
+  Database, 
+  Plus, 
   Save, 
   Settings, 
-  Plus,
-  Clock,
-  UserCheck,
-  Mail,
-  Database,
-  ArrowRight
+  ShieldCheck, 
+  ArrowRight, 
+  Bot, 
+  Sparkles,
+  Timer,
+  AlertTriangle,
+  FileSearch,
+  Cpu,
+  Workflow,
+  RefreshCw
 } from 'lucide-react';
-import { GlassCard } from './GlassCard';
+import { motion, AnimatePresence } from 'framer-motion';
 
-// Custom Node Types
-interface CustomNodeData {
-  label: string;
-  type: string;
-  description: string;
-  icon?: React.ElementType;
-}
-
-interface CustomNodeProps {
-  data: CustomNodeData;
-  selected: boolean;
-}
-
-const CustomNode = ({ data, selected }: CustomNodeProps) => {
-  const Icon = data.icon || Zap;
-  
-  return (
-    <div className={`p-4 rounded-xl border-2 backdrop-blur-md transition-all ${selected ? 'border-indigo-500 shadow-[0_0_20px_rgba(79,70,229,0.3)] bg-indigo-500/10' : 'border-slate-700 bg-slate-900/80 hover:border-slate-500'} min-w-[200px]`}>
-      <Handle type="target" position={Position.Top} className="!w-3 !h-3 !bg-indigo-500 !border-slate-900" />
-      
-      <div className="flex items-center gap-3">
-        <div className={`p-2 rounded-lg bg-indigo-600/20 text-indigo-400`}>
-          <Icon size={20} />
-        </div>
-        <div>
-          <p className="text-xs font-bold text-indigo-400 uppercase tracking-widest">{data.type}</p>
-          <p className="text-sm font-bold text-white">{data.label}</p>
-        </div>
+// --- Advanced Custom Node Types ---
+const CustomNode = ({ data }: any) => (
+  <div className={`p-4 rounded-2xl bg-slate-950 border-2 ${data.type === 'Trigger' ? 'border-indigo-500/30' : data.type === 'AI' ? 'border-purple-500/30 shadow-[0_0_15px_rgba(168,85,247,0.1)]' : 'border-slate-800'} shadow-2xl min-w-[200px] group transition-all hover:border-indigo-500/50`}>
+    <Handle type="target" position={Position.Top} className="!bg-indigo-500 !w-2.5 !h-2.5" />
+    <div className="flex items-center gap-3 mb-2">
+      <div className={`p-2 rounded-lg bg-slate-900 ${data.type === 'Trigger' ? 'text-indigo-400' : data.type === 'AI' ? 'text-purple-400' : 'text-slate-400'}`}>
+        <data.icon size={18} />
       </div>
-      
-      <div className="mt-3 pt-3 border-t border-slate-700/50">
-        <p className="text-[10px] text-slate-500">{data.description}</p>
+      <div>
+        <p className="text-[9px] font-black uppercase tracking-widest text-slate-500">{data.type}</p>
+        <h4 className="text-sm font-black text-white">{data.label}</h4>
       </div>
-
-      <Handle type="source" position={Position.Bottom} className="!w-3 !h-3 !bg-indigo-500 !border-slate-900" />
     </div>
-  );
-};
+    <p className="text-[11px] text-slate-400 font-medium leading-relaxed">{data.description}</p>
+    
+    {data.sla && (
+       <div className="mt-3 pt-3 border-t border-slate-900 flex items-center justify-between text-[10px] font-black uppercase tracking-tight">
+          <span className="text-slate-500 flex items-center gap-1.5"><Timer size={12} className="text-amber-500" /> SLA: {data.sla}</span>
+          <span className="text-rose-500 animate-pulse">Escalation Path</span>
+       </div>
+    )}
+
+    <Handle type="source" position={Position.Bottom} className="!bg-indigo-500 !w-2.5 !h-2.5" />
+  </div>
+);
 
 const nodeTypes = {
   custom: CustomNode,
@@ -73,155 +67,181 @@ const nodeTypes = {
 const initialNodes = [
   { 
     id: '1', 
-    type: 'custom',
+    type: 'custom', 
     data: { 
-      label: 'Invoice Received', 
+      label: 'Invoice Reception', 
       type: 'Trigger', 
-      description: 'System detects new PDF in Gmail', 
-      icon: Mail 
+      description: 'Triggered on new PDF arrival in Finance S3 Bucket', 
+      icon: Database 
     }, 
-    position: { x: 250, y: 50 } 
+    position: { x: 250, y: 0 } 
   },
   { 
     id: '2', 
-    type: 'custom',
+    type: 'custom', 
     data: { 
-      label: 'OCR Processing', 
-      type: 'AI Action', 
-      description: 'Extract line items & vendor data', 
-      icon: Zap 
+      label: 'AI OCR Extraction', 
+      type: 'AI', 
+      description: 'Extracting Vendor, Amount, and Tax data using Neural OCR', 
+      icon: Sparkles 
     }, 
-    position: { x: 250, y: 200 } 
-  },
-  { 
-    id: '3', 
-    type: 'custom',
-    data: { 
-      label: 'Manager Approval', 
-      type: 'Human Task', 
-      description: 'Wait for department head sign-off', 
-      icon: UserCheck 
-    }, 
-    position: { x: 250, y: 350 } 
-  },
-  { 
-    id: '4', 
-    type: 'custom',
-    data: { 
-      label: 'Update SAP', 
-      type: 'Integration', 
-      description: 'Post entry to ERP system', 
-      icon: Database 
-    }, 
-    position: { x: 250, y: 500 } 
-  },
+    position: { x: 250, y: 150 } 
+  }
 ];
 
 const initialEdges = [
-  { 
-    id: 'e1-2', 
-    source: '1', 
-    target: '2', 
-    label: 'auto', 
-    animated: true, 
-    markerEnd: { type: MarkerType.ArrowClosed, color: '#6366f1' },
-    style: { stroke: '#6366f1', strokeWidth: 2 }
-  },
-  { 
-    id: 'e2-3', 
-    source: '2', 
-    target: '3', 
-    markerEnd: { type: MarkerType.ArrowClosed, color: '#6366f1' },
-    style: { stroke: '#6366f1', strokeWidth: 2 }
-  },
-  { 
-    id: 'e3-4', 
-    source: '3', 
-    target: '4', 
-    markerEnd: { type: MarkerType.ArrowClosed, color: '#6366f1' },
-    style: { stroke: '#6366f1', strokeWidth: 2 }
-  },
+  { id: 'e1-2', source: '1', target: '2', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#6366f1' } }
 ];
 
 export const WorkflowBuilder = () => {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
   const addNode = (type: string = 'Action') => {
-     const id = (nodes.length + 1).toString();
+     const id = Math.random().toString(36).substr(2, 9);
      const newNode = {
         id,
         type: 'custom',
         data: { 
           label: `New ${type} Step`, 
           type, 
-          description: `Automatically created ${type.toLowerCase()} node`, 
-          icon: type === 'Trigger' ? Clock : type === 'Approval' ? UserCheck : type === 'Email' ? Mail : type === 'DB' ? Database : Zap 
+          description: `Configuring ${type.toLowerCase()} execution protocols`, 
+          icon: type === 'Trigger' ? Clock : type === 'Approval' ? UserCheck : type === 'AI' ? Sparkles : type === 'SLA' ? Timer : Zap 
         },
         position: { x: 250, y: nodes.length * 150 + 50 }
      };
      setNodes((nds) => nds.concat(newNode));
   };
 
-  const saveWorkflow = () => {
-     alert('Workflow configuration saved and synchronized with enterprise backend.');
+  const handleAiGeneration = () => {
+    if (!aiPrompt) return;
+    setIsGenerating(true);
+    
+    // Simulate AI workflow generation
+    setTimeout(() => {
+      const generatedNodes = [
+        { id: 'ai-1', type: 'custom', data: { label: 'Doc Upload', type: 'Trigger', description: 'Monitor incoming channel', icon: FileSearch }, position: { x: 400, y: 0 } },
+        { id: 'ai-2', type: 'custom', data: { label: 'OCR Extract', type: 'AI', description: 'Automated field mapping', icon: Sparkles }, position: { x: 400, y: 150 } },
+        { id: 'ai-3', type: 'custom', data: { label: 'Dup Check', type: 'Logic', description: 'Cross-reference DB records', icon: ShieldCheck }, position: { x: 400, y: 300 } },
+        { id: 'ai-4', type: 'custom', data: { label: 'SLA Timer', type: 'SLA', sla: '4h', description: 'Emergency escalation route', icon: Timer }, position: { x: 400, y: 450 } },
+      ];
+      
+      const generatedEdges = [
+        { id: 'gae1', source: 'ai-1', target: 'ai-2', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#a855f7' } },
+        { id: 'gae2', source: 'ai-2', target: 'ai-3', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#a855f7' } },
+        { id: 'gae3', source: 'ai-3', target: 'ai-4', animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: '#a855f7' } },
+      ];
+
+      setNodes(generatedNodes);
+      setEdges(generatedEdges as any);
+      setIsGenerating(false);
+      setAiPrompt('');
+    }, 2000);
   };
 
   return (
-    <div className="h-[calc(100vh-180px)] w-full rounded-3xl border border-slate-800 bg-slate-900/50 overflow-hidden relative group">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        nodeTypes={nodeTypes}
-        fitView
+    <div className="flex flex-col h-[calc(100vh-160px)] gap-6">
+      {/* AI Orchestration Bar */}
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-slate-900/50 border border-slate-800 p-4 rounded-3xl flex items-center gap-4 backdrop-blur-md"
       >
-        <Background color="#1e293b" gap={20} />
-        <Controls className="!bg-slate-800 !border-slate-700 !fill-white" />
-        <MiniMap 
-            className="!bg-slate-900/90 !border-slate-800" 
-            maskColor="rgba(15, 23, 42, 0.6)"
-            nodeColor={(n) => '#6366f1'}
-        />
-        
-        <Panel position="top-right" className="flex gap-2">
-           <button 
-             onClick={() => addNode()}
-             className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white shadow-xl shadow-indigo-600/20 transition-all active:scale-95"
-           >
-              <Plus size={16} /> Add Step
-           </button>
-           <button 
-             onClick={saveWorkflow}
-             className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white border border-slate-700 transition-all active:scale-95"
-           >
-              <Save size={16} /> Save Workflow
-           </button>
-        </Panel>
+          <div className="w-12 h-12 bg-purple-600/20 rounded-2xl flex items-center justify-center text-purple-400 border border-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+             <Bot size={28} />
+          </div>
+          <div className="flex-1 relative">
+             <Sparkles className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400/50 w-4 h-4" />
+             <input 
+               type="text" 
+               placeholder="Describe your workflow (e.g., 'Build an automated invoice approval flow...')" 
+               value={aiPrompt}
+               onChange={(e) => setAiPrompt(e.target.value)}
+               className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-32 py-3.5 text-sm text-white focus:outline-none focus:border-purple-500/50 transition-all placeholder:text-slate-600"
+               onKeyDown={(e) => e.key === 'Enter' && handleAiGeneration()}
+             />
+             <button 
+                onClick={handleAiGeneration}
+                disabled={isGenerating}
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-900/50 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all h-[calc(100%-8px)] flex items-center gap-2"
+             >
+                {isGenerating ? <RefreshCw className="animate-spin w-3 h-3" /> : <Sparkles size={14} />}
+                {isGenerating ? 'Synthesizing...' : 'AI Generate'}
+             </button>
+          </div>
+      </motion.div>
 
-        <Panel position="top-left">
-           <div className="flex items-center gap-2 px-4 py-3 bg-slate-950/80 backdrop-blur-md rounded-xl border border-slate-800 text-xs text-white">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-              Live Simulation Mode
+      <div className="flex-1 rounded-3xl border border-slate-800 bg-slate-900/50 overflow-hidden relative group">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onConnect={onConnect}
+          nodeTypes={nodeTypes}
+          fitView
+        >
+          <Background color="#1e293b" gap={20} variant="dots" />
+          <Controls className="!bg-slate-800 !border-slate-700 !fill-white shadow-2xl" />
+          <MiniMap 
+              className="!bg-slate-900/90 !border-slate-800 !rounded-2xl" 
+              maskColor="rgba(15, 23, 42, 0.6)"
+              nodeColor={(n: any) => n.data.type === 'AI' ? '#a855f7' : '#6366f1'}
+          />
+          
+          <Panel position="top-right" className="flex gap-2">
+             <button 
+               onClick={() => addNode('AI')}
+               className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-xl text-xs font-bold text-white shadow-xl shadow-purple-600/20 transition-all active:scale-95"
+             >
+                <Sparkles size={16} /> AI Logic
+             </button>
+             <button 
+               onClick={() => addNode('SLA')}
+               className="flex items-center gap-2 px-4 py-2 bg-amber-600 hover:bg-amber-500 rounded-xl text-xs font-bold text-white shadow-xl shadow-amber-600/20 transition-all active:scale-95"
+             >
+                <Timer size={16} /> SLA Timer
+             </button>
+             <button 
+               onClick={() => alert('Workflow configuration saved.')}
+               className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white border border-slate-700 transition-all active:scale-95"
+             >
+                <Save size={16} /> Save
+             </button>
+          </Panel>
+
+          <Panel position="top-left">
+             <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 px-4 py-3 bg-slate-950/80 backdrop-blur-md rounded-xl border border-slate-800 text-xs text-white">
+                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                   AI Agent Feedback: <span className="text-emerald-400 font-black ml-1">Live Efficiency 98.4%</span>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-rose-600/10 border border-slate-800 rounded-xl max-w-xs">
+                   <AlertTriangle className="text-rose-500 shrink-0" size={16} />
+                   <p className="text-[10px] font-bold text-slate-300">Bottleneck detected in "Manager Approval" stage.</p>
+                </div>
+             </div>
+          </Panel>
+        </ReactFlow>
+
+        {/* Node Library Sidebar */}
+        <div className="absolute right-6 top-24 bottom-6 w-20 flex flex-col gap-4 py-6 bg-slate-950/80 backdrop-blur-md rounded-2xl border border-slate-800 items-center overflow-y-auto z-50">
+           <PanelIconButton icon={Plus} label="Action" onClick={() => addNode('Action')} />
+           <div className="w-8 h-[1px] bg-slate-800 mx-auto"></div>
+           <PanelIconButton icon={Sparkles} label="AI Node" onClick={() => addNode('AI')} />
+           <PanelIconButton icon={Cpu} label="Agent" onClick={() => addNode('Agent')} />
+           <PanelIconButton icon={Clock} label="Trigger" onClick={() => addNode('Trigger')} />
+           <PanelIconButton icon={UserCheck} label="Approval" onClick={() => addNode('Approval')} />
+           <PanelIconButton icon={Mail} label="Email" onClick={() => addNode('Email')} />
+           <PanelIconButton icon={Database} label="DB Connector" onClick={() => addNode('DB')} />
+           <div className="mt-auto">
+              <PanelIconButton icon={Settings} label="Engine Config" onClick={() => alert('Engine Config active.')} />
            </div>
-        </Panel>
-      </ReactFlow>
-
-      {/* Floating Toolbar Sidebar */}
-      <div className="absolute right-6 top-24 bottom-6 w-20 flex flex-col gap-4 py-6 bg-slate-950/80 backdrop-blur-md rounded-2xl border border-slate-800 items-center overflow-y-auto">
-         <PanelIconButton icon={Plus} label="New" onClick={() => addNode()} />
-         <div className="w-8 h-[1px] bg-slate-800 mx-auto"></div>
-         <PanelIconButton icon={Clock} label="Trigger" onClick={() => addNode('Trigger')} />
-         <PanelIconButton icon={UserCheck} label="Approval" onClick={() => addNode('Approval')} />
-         <PanelIconButton icon={Mail} label="Email" onClick={() => addNode('Email')} />
-         <PanelIconButton icon={Database} label="DB" onClick={() => addNode('DB')} />
-         <div className="mt-auto">
-            <PanelIconButton icon={Settings} label="Config" onClick={() => alert('Configuration panel active.')} />
-         </div>
+        </div>
       </div>
     </div>
   );
@@ -239,8 +259,8 @@ const PanelIconButton = ({ icon: Icon, label, onClick }: PanelIconButtonProps) =
     className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all"
   >
     <Icon size={20} />
-    <span className="absolute right-full mr-4 px-2 py-1 rounded bg-slate-800 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+    <div className="absolute right-full mr-4 px-2 py-1 rounded bg-slate-800 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700 z-[100]">
         Add {label}
-    </span>
+    </div>
   </button>
 );
