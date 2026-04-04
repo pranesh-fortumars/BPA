@@ -39,19 +39,19 @@ const CustomNode = ({ data }: any) => (
   <div className={`p-4 rounded-2xl bg-white border-2 ${data.type === 'Trigger' ? 'border-violet-500/30' : data.type === 'AI' ? 'border-purple-500/30 shadow-[0_0_15px_rgba(168,85,247,0.1)]' : 'border-slate-800'} shadow-2xl min-w-[200px] group transition-all hover:border-violet-500/50`}>
     <Handle type="target" position={Position.Top} className="!bg-violet-500 !w-2.5 !h-2.5" />
     <div className="flex items-center gap-3 mb-2">
-      <div className={`p-2 rounded-lg bg-white ${data.type === 'Trigger' ? 'text-violet-400' : data.type === 'AI' ? 'text-purple-400' : 'text-slate-400'}`}>
+      <div className={`p-2 rounded-lg bg-white ${data.type === 'Trigger' ? 'text-violet-400' : data.type === 'AI' ? 'text-purple-400' : 'text-slate-600'}`}>
         <data.icon size={18} />
       </div>
       <div>
-        <p className="text-[9px] font-black uppercase tracking-widest text-slate-500">{data.type}</p>
+        <p className="text-[9px] font-black uppercase tracking-widest text-slate-700">{data.type}</p>
         <h4 className="text-sm font-black text-white">{data.label}</h4>
       </div>
     </div>
-    <p className="text-[11px] text-slate-400 font-medium leading-relaxed">{data.description}</p>
+    <p className="text-[11px] text-slate-600 font-medium leading-relaxed">{data.description}</p>
     
     {data.sla && (
        <div className="mt-3 pt-3 border-t border-slate-900 flex items-center justify-between text-[10px] font-black uppercase tracking-tight">
-          <span className="text-slate-500 flex items-center gap-1.5"><Timer size={12} className="text-amber-500" /> SLA: {data.sla}</span>
+          <span className="text-slate-700 flex items-center gap-1.5"><Timer size={12} className="text-amber-500" /> SLA: {data.sla}</span>
           <span className="text-rose-500 animate-pulse">Escalation Path</span>
        </div>
     )}
@@ -256,7 +256,7 @@ interface PanelIconButtonProps {
 const PanelIconButton = ({ icon: Icon, label, onClick }: PanelIconButtonProps) => (
   <button 
     onClick={onClick}
-    className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-white border border-slate-800 text-slate-400 hover:text-white hover:border-violet-500/50 hover:bg-violet-500/5 transition-all"
+    className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-white border border-slate-800 text-slate-600 hover:text-white hover:border-violet-500/50 hover:bg-violet-500/5 transition-all"
   >
     <Icon size={20} />
     <div className="absolute right-full mr-4 px-2 py-1 rounded bg-white text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-700 z-[100]">
@@ -264,5 +264,6 @@ const PanelIconButton = ({ icon: Icon, label, onClick }: PanelIconButtonProps) =
     </div>
   </button>
 );
+
 
 

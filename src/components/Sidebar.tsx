@@ -32,7 +32,7 @@ const menuItems = [
 
 const analyticItems = [
   { icon: BarChart3, label: 'Process Intelligence', path: '/analytics', color: 'text-violet-400' },
-  { icon: Layers, label: 'Departmental', path: '/departments', color: 'text-slate-400' },
+  { icon: Layers, label: 'Departmental', path: '/departments', color: 'text-slate-600' },
 ];
 
 const adminItems = [
@@ -49,7 +49,21 @@ export const Sidebar = () => {
   
   const getActiveItem = () => {
     const allItems = [...menuItems, ...analyticItems, ...adminItems];
-    const match = allItems.find(item => currentPath.startsWith(item.path || ''));
+    // Robust path normalization for dynamic matching
+    const normalizedPath = currentPath.replace(/\/$/, "");
+    let match = allItems.find(item => {
+      const normalizedItemPath = (item.path || "").replace(/\/$/, "");
+      return normalizedPath === normalizedItemPath;
+    });
+    
+    // Parent boundary matching for deep routes
+    if (!match) {
+      match = allItems.find(item => {
+        const normalizedItemPath = (item.path || "").replace(/\/$/, "");
+        return normalizedItemPath !== "" && normalizedPath.startsWith(normalizedItemPath);
+      });
+    }
+    
     return match ? match.label : 'Dashboard';
   };
 
@@ -89,7 +103,7 @@ export const Sidebar = () => {
         
         <button 
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-7 w-6 h-6 bg-white rounded-full flex items-center justify-center text-slate-400 border border-slate-200 shadow-md hover:text-violet-600 transition-colors z-50"
+          className="absolute -right-3 top-7 w-6 h-6 bg-white rounded-full flex items-center justify-center text-slate-600 border border-slate-200 shadow-md hover:text-violet-600 transition-colors z-50"
         >
           {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
         </button>
@@ -98,7 +112,7 @@ export const Sidebar = () => {
       {/* Main navigation */}
       <div className="flex-1 py-8 overflow-y-auto custom-scrollbar px-4 space-y-2">
         <div className="mb-4">
-          {!isCollapsed && <p className="px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Workspace</p>}
+          {!isCollapsed && <p className="px-3 text-[12px] font-black text-slate-800 uppercase tracking-widest mb-5 opacity-100">Workspace Hub</p>}
           <div className="space-y-1">
             {menuItems.map((item) => (
               <SidebarItem 
@@ -112,7 +126,7 @@ export const Sidebar = () => {
         </div>
 
         <div className="pt-4 border-t border-slate-100 mt-4">
-          {!isCollapsed && <p className="px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Intelligence</p>}
+          {!isCollapsed && <p className="px-3 text-[12px] font-black text-slate-800 uppercase tracking-widest mb-5 opacity-100">Neural Assets</p>}
           <div className="space-y-1">
             {analyticItems.map((item) => (
               <SidebarItem 
@@ -126,7 +140,7 @@ export const Sidebar = () => {
         </div>
 
         <div className="pt-4 border-t border-slate-100 mt-4">
-          {!isCollapsed && <p className="px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Governance</p>}
+          {!isCollapsed && <p className="px-3 text-[12px] font-black text-slate-800 uppercase tracking-widest mb-5 opacity-100">Sovereign Control</p>}
           <div className="space-y-1">
             {adminItems.map((item) => (
               <SidebarItem 
@@ -149,12 +163,12 @@ export const Sidebar = () => {
           {!isCollapsed && (
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-slate-900 truncate">Praneeth Kumar</p>
-              <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest truncate">HQ Admin</p>
+              <p className="text-[11px] text-slate-700 font-black uppercase tracking-widest truncate">System Architect</p>
             </div>
           )}
         </div>
         {!isCollapsed && (
-          <button className="w-full mt-4 flex items-center justify-center gap-2 p-3 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent transition-all">
+          <button className="w-full mt-4 flex items-center justify-center gap-2 p-3 rounded-xl text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-transparent transition-all">
             <LogOut size={18} />
             <span className="text-sm font-bold">Log out</span>
           </button>
@@ -179,28 +193,30 @@ const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, color = "", pat
     <a
       href={path}
       className={`
-        group relative flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-all duration-200
-        ${isActive ? 'bg-violet-600 text-white shadow-xl shadow-violet-600/20' : 'text-slate-500 hover:text-slate-900 hover:bg-white/80'}
+        group relative flex items-center gap-4 px-4 py-3.5 rounded-2xl cursor-pointer transition-all duration-300
+        ${isActive ? 'bg-violet-600 text-white shadow-2xl shadow-violet-600/30 ring-1 ring-violet-400/20' : 'text-slate-700 hover:text-violet-600 hover:bg-slate-50'}
         ${isCollapsed ? 'justify-center' : ''}
       `}
     >
-      <Icon size={20} className={`${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-900'} transition-colors duration-200`} />
+      <Icon size={20} className={`${isActive ? 'text-white' : 'text-slate-600 group-hover:text-slate-900'} transition-colors duration-200`} />
       
       {!isCollapsed && (
-        <span className={`text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis`}>
+        <span className={`text-[15px] font-bold whitespace-nowrap overflow-hidden text-ellipsis ${isActive ? 'text-white' : 'text-slate-900 group-hover:text-violet-600'}`}>
           {label}
         </span>
       )}
 
       {/* Tooltip for collapsed view */}
       {isCollapsed && (
-        <div className="absolute left-full ml-6 px-3 py-1.5 bg-white text-white rounded-md text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl whitespace-nowrap z-50">
+        <div className="absolute left-full ml-6 px-4 py-2 bg-slate-900 text-white rounded-lg text-[11px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl shadow-slate-900/20 whitespace-nowrap z-50">
+          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-slate-900 rotate-45"></div>
           {label}
         </div>
       )}
     </a>
   );
 };
+
 
 
 

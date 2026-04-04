@@ -60,8 +60,8 @@ export const StatCard = ({ title, value, trend, icon: Icon, color }: StatCardPro
       </div>
     </div>
     <div>
-      <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">{title}</p>
-      <h3 className="text-2xl font-black text-slate-900 tracking-tight">{value}</h3>
+      <p className="text-slate-800 text-[13px] font-black uppercase tracking-widest mb-2">{title}</p>
+      <h3 className="text-4xl font-black text-slate-900 tracking-tighter">{value}</h3>
     </div>
   </div>
 );
@@ -114,14 +114,14 @@ export const DashboardWidgets = () => {
           <div className="flex justify-between items-center mb-8">
             <div>
               <h3 className="text-xl font-black text-slate-900 mb-1 uppercase tracking-tight">Process Throughput</h3>
-              <p className="text-slate-500 text-sm font-medium">System load vs AI-optimized execution paths</p>
+              <p className="text-slate-700 text-sm font-medium">System load vs AI-optimized execution paths</p>
             </div>
             <div className="flex bg-white p-1 rounded-xl border border-slate-100 shadow-sm">
               {['24h', '7d', '30d'].map(r => (
                 <button
                   key={r}
                   onClick={() => handleRangeChange(r)}
-                  className={`px-4 py-1.5 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${activeRange === r ? 'bg-violet-600 text-white shadow-lg' : 'text-slate-400 hover:text-slate-900 hover:bg-white'}`}
+                  className={`px-4 py-1.5 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${activeRange === r ? 'bg-violet-600 text-white shadow-lg' : 'text-slate-600 hover:text-slate-900 hover:bg-white'}`}
                 >
                   {r}
                 </button>
@@ -139,11 +139,11 @@ export const DashboardWidgets = () => {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f8fafc" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 700 }} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 700 }} />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#fff', borderColor: '#f1f5f9', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                  itemStyle={{ fontSize: '12px', fontWeight: 700 }}
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#475569', fontSize: 12, fontWeight: 800 }} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#475569', fontSize: 12, fontWeight: 800 }} />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: '#fff', borderColor: '#e2e8f0', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 25px 30px -5px rgb(0 0 0 / 0.1)' }}
+                  itemStyle={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}
                 />
                 <Area type="monotone" dataKey="load" stroke="#8b5cf6" strokeWidth={4} fillOpacity={1} fill="url(#colorLoad)" />
                 <Area type="monotone" dataKey="optimized" stroke="#10b981" strokeWidth={3} fillOpacity={0} />
@@ -156,16 +156,16 @@ export const DashboardWidgets = () => {
         <div className="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden">
           <div className="flex justify-between items-center mb-8">
             <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">Dept Velocity</h3>
-            <button className="p-2 bg-white border border-slate-100 rounded-lg text-slate-400 hover:text-slate-900 transition-colors shadow-sm">
+            <button className="p-2 bg-white border border-slate-100 rounded-lg text-slate-600 hover:text-slate-900 transition-colors shadow-sm">
               <MoreVertical size={16} />
             </button>
           </div>
 
           <div className="space-y-8">
             {distributionData.map((dept, index) => (
-              <div key={dept.name} className="space-y-3">
-                <div className="flex justify-between text-[10px] font-black uppercase tracking-widest">
-                  <span className="text-slate-400">{dept.name} Resource Load</span>
+              <div key={dept.name} className="space-y-4">
+                <div className="flex justify-between text-[11px] font-black uppercase tracking-widest">
+                  <span className="text-slate-600">{dept.name} Load Velocity</span>
                   <span className="text-violet-600 font-black">{dept.value}%</span>
                 </div>
                 <div className="h-2 w-full bg-white rounded-full overflow-hidden">
@@ -181,15 +181,16 @@ export const DashboardWidgets = () => {
             ))}
           </div>
 
-          <div className="mt-12 p-6 rounded-[2rem] bg-white border border-slate-100 text-center relative overflow-hidden group shadow-sm">
+          <div className="mt-12 p-8 rounded-[2.5rem] bg-violet-50/20 border border-violet-100/50 text-center relative overflow-hidden group shadow-inner">
             <div className="absolute top-0 right-0 w-24 h-24 bg-violet-600/5 rounded-bl-full -mr-12 -mt-12 group-hover:scale-150 transition-transform"></div>
-            <p className="text-[10px] text-violet-600 font-black uppercase tracking-widest mb-2 relative z-10">AI Recommendation</p>
-            <p className="text-xs text-slate-400 font-medium leading-relaxed relative z-10">Allocate 15% more compute to Ops Module to resolve Q2 latency.</p>
+            <p className="text-[11px] text-violet-600 font-black uppercase tracking-widest mb-3 relative z-10">Neural Advisory</p>
+            <p className="text-xs text-slate-700 font-bold leading-relaxed relative z-10">System suggests increasing compute nodes in Ops Module to maintain 99.9% reliability.</p>
           </div>
         </div>
       </div>
     </div>
   );
 };
+
 
 

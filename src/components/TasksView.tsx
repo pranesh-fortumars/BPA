@@ -73,7 +73,7 @@ export const TasksView = () => {
              <button 
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${activeTab === tab ? 'bg-white text-violet-600 shadow-md translate-y-[-1px]' : 'text-slate-500 hover:text-slate-900'}`}
+                className={`px-5 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${activeTab === tab ? 'bg-white text-violet-600 shadow-md translate-y-[-1px]' : 'text-slate-700 hover:text-slate-900'}`}
              >
                {tab}
              </button>
@@ -82,7 +82,7 @@ export const TasksView = () => {
 
         <div className="flex items-center gap-3">
            <div className="relative group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 w-4 h-4" />
               <input 
                 type="text" 
                 placeholder="Find specific task..." 
@@ -125,7 +125,7 @@ export const TasksView = () => {
                                     {task.dept}
                                  </span>
                                  <span className="text-slate-300 text-xs font-bold leading-none">•</span>
-                                 <span className={`text-[10px] font-black uppercase tracking-widest ${task.status === 'Blocked' ? 'text-rose-600' : 'text-slate-500'}`}>
+                                 <span className={`text-[10px] font-black uppercase tracking-widest ${task.status === 'Blocked' ? 'text-rose-600' : 'text-slate-700'}`}>
                                     {task.status}
                                  </span>
                               </div>
@@ -136,8 +136,8 @@ export const TasksView = () => {
 
                            <div className="flex items-center gap-12 w-full md:w-auto">
                               <div className="flex flex-col items-start min-w-[120px]">
-                                 <span className="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1.5 leading-none">TIME SENSITIVITY</span>
-                                 <div className={`flex items-center gap-1.5 text-xs font-black uppercase tracking-widest ${task.delay.includes('overdue') ? 'text-rose-600' : task.delay.includes('AI') ? 'text-violet-600' : 'text-slate-500'}`}>
+                                 <span className="text-[10px] text-slate-600 font-black uppercase tracking-widest mb-1.5 leading-none">TIME SENSITIVITY</span>
+                                 <div className={`flex items-center gap-1.5 text-xs font-black uppercase tracking-widest ${task.delay.includes('overdue') ? 'text-rose-600' : task.delay.includes('AI') ? 'text-violet-600' : 'text-slate-700'}`}>
                                     {task.delay.includes('AI') ? <ShieldAlert size={14} className="animate-pulse" /> : <Clock size={14} />}
                                     {task.delay}
                                  </div>
@@ -150,7 +150,7 @@ export const TasksView = () => {
                                  >
                                     <CheckCircle size={16} /> Complete
                                  </button>
-                                 <button className="p-3 rounded-xl bg-white text-slate-400 hover:text-slate-900 border border-slate-200 transition-all">
+                                 <button className="p-3 rounded-xl bg-white text-slate-600 hover:text-slate-900 border border-slate-200 transition-all">
                                     <MoreVertical size={18} />
                                  </button>
                               </div>
@@ -166,7 +166,7 @@ export const TasksView = () => {
                     <CheckCircle2 size={32} />
                  </div>
                  <h4 className="text-2xl font-black text-slate-900 mb-2 uppercase tracking-tighter">Queue is Clear</h4>
-                 <p className="text-slate-500 font-medium">No tasks found matching your current filter.</p>
+                 <p className="text-slate-700 font-medium">No tasks found matching your current filter.</p>
               </div>
             )}
           </AnimatePresence>
@@ -193,9 +193,9 @@ export const TasksView = () => {
                       <div className="flex-1 min-w-0">
                          <div className="flex justify-between items-baseline mb-1">
                             <p className="text-xs font-black text-slate-900 truncate">{chat.user}</p>
-                            <span className="text-[9px] font-black text-slate-400 uppercase ml-2">{chat.time} ago</span>
+                            <span className="text-[9px] font-black text-slate-600 uppercase ml-2">{chat.time} ago</span>
                          </div>
-                         <p className={`text-xs ${chat.ai ? 'text-violet-600 italic font-medium' : 'text-slate-500 font-medium'} leading-relaxed`}>{chat.msg}</p>
+                         <p className={`text-xs ${chat.ai ? 'text-violet-600 italic font-medium' : 'text-slate-700 font-medium'} leading-relaxed`}>{chat.msg}</p>
                       </div>
                    </div>
                  ))}
@@ -226,7 +226,7 @@ export const TasksView = () => {
             </div>
             <div>
                <h3 className="text-2xl font-black text-slate-900 mb-1 uppercase tracking-tighter">Neural Optimization Active</h3>
-               <p className="text-slate-500 text-base font-medium max-w-lg leading-relaxed">Our AI has predicted 4 more tasks arriving shortly. Suggesting early delegation to optimize your workload and prevent Q3 bottlenecks.</p>
+               <p className="text-slate-700 text-base font-medium max-w-lg leading-relaxed">Our AI has predicted 4 more tasks arriving shortly. Suggesting early delegation to optimize your workload and prevent Q3 bottlenecks.</p>
             </div>
          </div>
          <button className="px-10 py-4 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-2xl shadow-violet-600/30 transition-all active:scale-95 flex items-center gap-3 relative z-10">
@@ -236,6 +236,7 @@ export const TasksView = () => {
     </div>
   );
 };
+
 
 
 

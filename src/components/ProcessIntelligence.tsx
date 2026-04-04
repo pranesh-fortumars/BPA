@@ -65,7 +65,7 @@ export const ProcessIntelligence = () => {
                 ].map((stat, i) => (
                     <GlassCard key={i} className="p-6 overflow-hidden relative">
                          <div className="flex justify-between items-start mb-6">
-                            <div className="p-2.5 rounded-xl bg-white border border-slate-800 text-slate-400">
+                            <div className="p-2.5 rounded-xl bg-white border border-slate-800 text-slate-600">
                                <stat.icon size={20} />
                             </div>
                             <div className={`flex items-center gap-1 text-[10px] font-black uppercase tracking-widest ${stat.trend < 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
@@ -73,7 +73,7 @@ export const ProcessIntelligence = () => {
                             </div>
                          </div>
                          <div>
-                            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest leading-none mb-1">{stat.label}</p>
+                            <p className="text-[10px] font-black text-slate-700 uppercase tracking-widest leading-none mb-1">{stat.label}</p>
                             <h3 className="text-2xl font-black text-white">{stat.value}</h3>
                          </div>
                     </GlassCard>
@@ -90,14 +90,14 @@ export const ProcessIntelligence = () => {
                            <Activity className="text-rose-500" />
                            Bottleneck Heatmap & Workload
                         </h2>
-                        <p className="text-slate-500 text-sm mt-1">Real-time identification of process congestion nodes</p>
+                        <p className="text-slate-700 text-sm mt-1">Real-time identification of process congestion nodes</p>
                      </div>
                      <div className="flex bg-white/50 p-1 rounded-xl border border-slate-700">
                         {['Cycle Time', 'Deviation', 'Congestion'].map(v => (
                            <button 
                              key={v}
                              onClick={() => setActiveView(v)}
-                             className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${activeView === v ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/20' : 'text-slate-500'}`}
+                             className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${activeView === v ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/20' : 'text-slate-700'}`}
                            >
                               {v}
                            </button>
@@ -142,7 +142,7 @@ export const ProcessIntelligence = () => {
                      ].map((dev, i) => (
                         <div key={i} className="space-y-3">
                            <div className="flex justify-between items-end">
-                              <span className="text-[11px] font-black text-slate-500 uppercase tracking-widest">{dev.label}</span>
+                              <span className="text-[11px] font-black text-slate-700 uppercase tracking-widest">{dev.label}</span>
                               <span className={`text-sm font-black ${dev.color}`}>{dev.value}</span>
                            </div>
                            <div className="h-1.5 w-full bg-white border border-slate-900 rounded-full overflow-hidden">
@@ -174,14 +174,14 @@ export const ProcessIntelligence = () => {
                       </div>
                       <div>
                          <h2 className="text-2xl font-black text-white uppercase tracking-tighter">Workload Mapping Engine</h2>
-                         <p className="text-slate-500 text-sm font-medium">Critical focus on under-resourced operational sectors</p>
+                         <p className="text-slate-700 text-sm font-medium">Critical focus on under-resourced operational sectors</p>
                       </div>
                    </div>
                 </div>
                 <div className="w-full overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-800 bg-white/50">
+                            <tr className="text-[10px] font-black text-slate-700 uppercase tracking-widest border-b border-slate-800 bg-white/50">
                                <th className="px-10 py-6">Operational Sector</th>
                                <th className="px-10 py-6">Resource Saturation</th>
                                <th className="px-10 py-6">Pending Load</th>
@@ -208,13 +208,13 @@ export const ProcessIntelligence = () => {
                                        <div className="w-24 h-2 bg-white border border-slate-900 rounded-full overflow-hidden shrink-0">
                                           <div className={`h-full ${row.sat > 90 ? 'bg-rose-500' : 'bg-violet-500'}`} style={{ width: `${row.sat}%` }}></div>
                                        </div>
-                                       <span className="text-sm font-black text-slate-400 font-mono italic">{row.sat}%</span>
+                                       <span className="text-sm font-black text-slate-600 font-mono italic">{row.sat}%</span>
                                     </div>
                                  </td>
-                                 <td className="px-10 py-8 text-slate-400 font-black font-mono text-sm">{row.load} queue</td>
-                                 <td className="px-10 py-8 text-slate-500 font-black text-sm italic">{row.gap}% delay</td>
+                                 <td className="px-10 py-8 text-slate-600 font-black font-mono text-sm">{row.load} queue</td>
+                                 <td className="px-10 py-8 text-slate-700 font-black text-sm italic">{row.gap}% delay</td>
                                  <td className="px-10 py-8 text-right">
-                                    <button className={`px-5 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest border transition-all ${row.risk === 'Critical' ? 'bg-rose-500/10 border-rose-500/30 text-rose-500 shadow-xl shadow-rose-500/10' : 'bg-white border-slate-700 text-slate-400 hover:text-white'}`}>
+                                    <button className={`px-5 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest border transition-all ${row.risk === 'Critical' ? 'bg-rose-500/10 border-rose-500/30 text-rose-500 shadow-xl shadow-rose-500/10' : 'bg-white border-slate-700 text-slate-600 hover:text-white'}`}>
                                        {row.risk === 'Critical' ? 'Deploy Aux Agent' : row.risk === 'Moderate' ? 'Monitor Flow' : 'Optimize Node'}
                                     </button>
                                  </td>
@@ -233,7 +233,7 @@ export const ProcessIntelligence = () => {
                   </div>
                   <div>
                      <h3 className="text-3xl font-black text-white uppercase tracking-tighter">Process Deviation Prediction Active</h3>
-                     <p className="text-slate-500 text-sm max-w-xl font-medium mt-1">Our neural engine has detected a 14% drift in standard Operating Procedures. Proposing automated compliance rollback for audit cluster Alpha.</p>
+                     <p className="text-slate-700 text-sm max-w-xl font-medium mt-1">Our neural engine has detected a 14% drift in standard Operating Procedures. Proposing automated compliance rollback for audit cluster Alpha.</p>
                   </div>
                </div>
                <button className="px-10 py-4 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-black uppercase tracking-widest text-xs shadow-2xl shadow-violet-600/30 flex items-center gap-3 transition-all">
@@ -243,6 +243,7 @@ export const ProcessIntelligence = () => {
         </div>
     );
 };
+
 
 
 

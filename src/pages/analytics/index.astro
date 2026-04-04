@@ -12,14 +12,14 @@ import { Activity, Brain, Target, BarChart2 } from 'lucide-react';
             <div class="flex items-center gap-2 text-[10px] font-black text-violet-500 uppercase tracking-widest mb-3">
                <span>Intelligence</span>
                <span class="text-slate-300">/</span>
-               <span class="text-slate-400">Process Mining</span>
+               <span class="text-slate-600">Process Mining</span>
             </div>
             <h1 class="text-5xl font-black text-slate-900 uppercase tracking-tighter">Enterprise Intelligence Hub</h1>
-            <p class="text-slate-500 font-medium text-lg mt-1">AI-native process mining, cycle analysis, and neural-performance diagnostics</p>
+            <p class="text-slate-700 font-medium text-lg mt-1">AI-native process mining, cycle analysis, and neural-performance diagnostics</p>
         </div>
         <div class="flex bg-white p-1.5 rounded-[2rem] border border-slate-200 shadow-sm mb-2">
             {['Performance', 'Process Mining', 'Neural Insights'].map((tab) => (
-                <button class={`px-8 py-3.5 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all active:scale-95 ${tab === 'Performance' ? 'bg-violet-600 text-white shadow-xl shadow-violet-600/20' : 'text-slate-400 hover:text-slate-900 hover:bg-white'}`}>
+                <button class={`px-8 py-3.5 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all active:scale-95 ${tab === 'Performance' ? 'bg-violet-600 text-white shadow-xl shadow-violet-600/20' : 'text-slate-600 hover:text-slate-900 hover:bg-white'}`}>
                     {tab}
                 </button>
             ))}
@@ -33,7 +33,7 @@ import { Activity, Brain, Target, BarChart2 } from 'lucide-react';
                 <div class="w-2.5 h-10 bg-violet-600 rounded-full shadow-[0_0_10px_#4f46e5]"></div>
                 <div>
                    <h2 class="text-3xl font-black text-slate-900 uppercase tracking-tighter leading-none">Operational Performance Matrix</h2>
-                   <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest mt-2">Real-time throughput and error rate monitoring across clusters</p>
+                   <p class="text-[10px] text-slate-600 font-black uppercase tracking-widest mt-2">Real-time throughput and error rate monitoring across clusters</p>
                 </div>
             </div>
             <button class="px-6 py-2.5 bg-white text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-slate-900/10">Configure Metrics</button>
@@ -50,7 +50,7 @@ import { Activity, Brain, Target, BarChart2 } from 'lucide-react';
                 <div class="w-2.5 h-10 bg-rose-600 rounded-full shadow-[0_0_10px_#e11d48]"></div>
                 <div>
                    <h2 class="text-3xl font-black text-slate-900 uppercase tracking-tighter leading-none">Process Mining & Bottleneck Detection</h2>
-                   <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest mt-2">Visual throughput analysis and congestion mapping across operational sectors</p>
+                   <p class="text-[10px] text-slate-600 font-black uppercase tracking-widest mt-2">Visual throughput analysis and congestion mapping across operational sectors</p>
                 </div>
             </div>
             <div class="flex gap-2">
@@ -66,6 +66,7 @@ import { Activity, Brain, Target, BarChart2 } from 'lucide-react';
     </section>
   </div>
 </DashboardLayout>
+
 
 
 

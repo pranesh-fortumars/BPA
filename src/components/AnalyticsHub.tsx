@@ -74,10 +74,10 @@ export const AnalyticsHub = () => {
             {/* Action Bar */}
             <div className="flex flex-col lg:flex-row justify-between items-center bg-white/40 p-5 rounded-3xl border border-slate-800 gap-6">
                <div className="flex flex-wrap gap-4">
-                  <div className="px-4 py-2 bg-white border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
+                  <div className="px-4 py-2 bg-white border border-slate-800 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-2">
                      <Calendar size={14} /> Full Q1 Report
                   </div>
-                  <div className="px-4 py-2 bg-white border border-slate-800 rounded-xl text-xs font-bold text-slate-400 flex items-center gap-2">
+                  <div className="px-4 py-2 bg-white border border-slate-800 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-2">
                      <Target size={14} /> KPI Set: Corporate v2.0
                   </div>
                   <button 
@@ -109,7 +109,7 @@ export const AnalyticsHub = () => {
                              <button 
                                 key={m}
                                 onClick={() => setSelectedMetric(m)}
-                                className={`text-xs font-black uppercase tracking-widest transition-all ${selectedMetric === m ? 'text-violet-400 border-b-2 border-violet-400 pb-1' : 'text-slate-500 hover:text-slate-300'}`}
+                                className={`text-xs font-black uppercase tracking-widest transition-all ${selectedMetric === m ? 'text-violet-400 border-b-2 border-violet-400 pb-1' : 'text-slate-700 hover:text-slate-300'}`}
                              >
                                {m}
                              </button>
@@ -168,7 +168,7 @@ export const AnalyticsHub = () => {
                         {departmentUsage.map((entry, index) => (
                            <div key={entry.name} className="flex items-center gap-2">
                               <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[index] }}></div>
-                              <span className="text-xs font-bold text-slate-400">{entry.name}</span>
+                              <span className="text-xs font-bold text-slate-600">{entry.name}</span>
                            </div>
                         ))}
                      </div>
@@ -181,11 +181,11 @@ export const AnalyticsHub = () => {
                               <Cpu size={28} fill="currentColor" />
                            </div>
                            <h3 className="text-2xl font-black text-white leading-tight mb-3">AI Cluster Prediction</h3>
-                           <p className="text-slate-500 text-sm leading-relaxed">System neural network suggests <span className="text-violet-400 font-black">8.4%</span> additional overhead optimization with current node configurations.</p>
+                           <p className="text-slate-700 text-sm leading-relaxed">System neural network suggests <span className="text-violet-400 font-black">8.4%</span> additional overhead optimization with current node configurations.</p>
                         </div>
                         <div className="space-y-4 pt-8">
                            <div className="flex justify-between items-end mb-2">
-                              <span className="text-[10px] uppercase font-black tracking-widest text-slate-500">Node Entropy</span>
+                              <span className="text-[10px] uppercase font-black tracking-widest text-slate-700">Node Entropy</span>
                               <span className="text-lg font-black text-white">82%</span>
                            </div>
                            <div className="h-2.5 w-full bg-white rounded-full overflow-hidden">
@@ -209,14 +209,14 @@ export const AnalyticsHub = () => {
                      <Activity className="text-violet-500" />
                      Workflow Performance Matrix
                   </h2>
-                  <div className="p-2.5 bg-white rounded-xl text-slate-400 hover:text-white cursor-pointer transition-all">
+                  <div className="p-2.5 bg-white rounded-xl text-slate-600 hover:text-white cursor-pointer transition-all">
                      <MoreVertical size={18} />
                   </div>
                </div>
                <div className="w-full overflow-x-auto">
                   <table className="w-full text-left">
                      <thead>
-                        <tr className="bg-white/50 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-800">
+                        <tr className="bg-white/50 text-[10px] font-black text-slate-700 uppercase tracking-widest border-b border-slate-800">
                            <th className="px-8 py-5">Process Identity</th>
                            <th className="px-8 py-5">Avg Cycle</th>
                            <th className="px-8 py-5">Reliability</th>
@@ -237,7 +237,7 @@ export const AnalyticsHub = () => {
                                  <div className={`w-1.5 h-1.5 rounded-full ${i === 2 ? 'bg-amber-500' : 'bg-violet-500'}`}></div>
                                  {name}
                               </td>
-                              <td className="px-8 py-6 text-slate-400 font-bold font-mono text-xs italic">{(3.2 + i * 0.4).toFixed(1)} hrs</td>
+                              <td className="px-8 py-6 text-slate-600 font-bold font-mono text-xs italic">{(3.2 + i * 0.4).toFixed(1)} hrs</td>
                               <td className="px-8 py-6">
                                  <div className="flex items-center gap-2">
                                     <div className={`w-2 h-2 rounded-full ${i === 2 ? 'bg-amber-500' : 'bg-emerald-500'}`}></div>
@@ -263,5 +263,6 @@ export const AnalyticsHub = () => {
         </div>
     );
 };
+
 
 

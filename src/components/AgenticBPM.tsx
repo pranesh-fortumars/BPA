@@ -64,17 +64,17 @@ export const AgenticBPM = () => {
                    <h3 className="text-sm font-black text-white uppercase tracking-tight">{agent.name}</h3>
                    <div className="flex items-center gap-2 mt-1">
                       <div className={`w-1.5 h-1.5 rounded-full ${agent.status === 'Active' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-600'}`}></div>
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{agent.status}</span>
+                      <span className="text-[10px] font-bold text-slate-700 uppercase tracking-widest">{agent.status}</span>
                    </div>
                 </div>
              </div>
              <div className="mt-6 flex justify-between items-end border-t border-slate-900 pt-4">
                 <div>
-                   <p className="text-[10px] text-slate-500 font-bold uppercase mb-1">Efficiency Index</p>
+                   <p className="text-[10px] text-slate-700 font-bold uppercase mb-1">Efficiency Index</p>
                    <p className="text-lg font-black text-white">{agent.efficiency}%</p>
                 </div>
                 <div className="text-right">
-                   <p className="text-[10px] text-slate-500 font-bold uppercase mb-1">Queue</p>
+                   <p className="text-[10px] text-slate-700 font-bold uppercase mb-1">Queue</p>
                    <p className="text-lg font-black text-violet-400">{agent.tasks}</p>
                 </div>
              </div>
@@ -92,7 +92,7 @@ export const AgenticBPM = () => {
                      <Zap className="text-violet-500" />
                      {selectedAgent.name} Console
                   </h2>
-                  <p className="text-slate-500 text-sm mt-1">Autonomous decision stream and agentic logic flow</p>
+                  <p className="text-slate-700 text-sm mt-1">Autonomous decision stream and agentic logic flow</p>
                </div>
                <div className="px-4 py-2 bg-violet-600/10 border border-violet-500/20 rounded-xl text-[10px] font-black text-violet-400 uppercase tracking-widest flex items-center gap-2">
                   <Bot size={14} /> Neural-Agent Core v4
@@ -122,7 +122,7 @@ export const AgenticBPM = () => {
                    </div>
                    <div>
                       <h4 className="text-sm font-black text-white uppercase tracking-tight">Predictive Re-routing Proposed</h4>
-                      <p className="text-xs text-slate-500 max-w-sm mt-1">Agent recommends skipping Level 2 Approval for low-risk vendor (Score: 99.4/100).</p>
+                      <p className="text-xs text-slate-700 max-w-sm mt-1">Agent recommends skipping Level 2 Approval for low-risk vendor (Score: 99.4/100).</p>
                    </div>
                 </div>
                 <div className="flex gap-2">
@@ -147,12 +147,12 @@ export const AgenticBPM = () => {
                     { label: 'Corporate SLA DB', status: 'Index Ready', color: 'text-violet-400' },
                   ].map(kb => (
                     <div key={kb.label} className="p-3 bg-white border border-slate-800 rounded-xl flex justify-between items-center group hover:border-slate-700 transition-all">
-                       <span className="text-xs font-bold text-slate-400 group-hover:text-slate-200 transition-colors">{kb.label}</span>
+                       <span className="text-xs font-bold text-slate-600 group-hover:text-slate-200 transition-colors">{kb.label}</span>
                        <span className={`text-[10px] font-black uppercase tracking-widest ${kb.color}`}>{kb.status}</span>
                     </div>
                   ))}
                </div>
-               <button className="w-full mt-6 py-3 bg-white/50 hover:bg-white border border-slate-700 rounded-xl text-[10px] font-black text-slate-400 hover:text-white uppercase tracking-widest transition-all">
+               <button className="w-full mt-6 py-3 bg-white/50 hover:bg-white border border-slate-700 rounded-xl text-[10px] font-black text-slate-600 hover:text-white uppercase tracking-widest transition-all">
                   Sync All Sources
                </button>
             </GlassCard>
@@ -162,10 +162,10 @@ export const AgenticBPM = () => {
                   <AlertTriangle className="text-amber-500" size={24} />
                   <h3 className="text-sm font-black text-white uppercase tracking-widest">SLA Vulnerability</h3>
                </div>
-               <p className="text-xs text-slate-500 leading-relaxed mb-6">Agent detected that 12% of <span className="text-amber-500 font-bold">Procurement</span> workflows hit warning thresholds last 72 hours.</p>
+               <p className="text-xs text-slate-700 leading-relaxed mb-6">Agent detected that 12% of <span className="text-amber-500 font-bold">Procurement</span> workflows hit warning thresholds last 72 hours.</p>
                <div className="space-y-2">
                   <div className="flex justify-between items-end">
-                     <span className="text-[10px] font-bold text-slate-500 uppercase">Warning Severity</span>
+                     <span className="text-[10px] font-bold text-slate-700 uppercase">Warning Severity</span>
                      <span className="text-sm font-black text-amber-500">Critical Heat</span>
                   </div>
                   <div className="h-2 w-full bg-white rounded-full overflow-hidden">
@@ -181,6 +181,7 @@ export const AgenticBPM = () => {
     </div>
   );
 };
+
 
 
 

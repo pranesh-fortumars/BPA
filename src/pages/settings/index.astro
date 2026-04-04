@@ -24,10 +24,10 @@ import {
             <div class="flex items-center gap-2 text-[10px] font-black text-violet-500 uppercase tracking-widest mb-3">
                <span>Infrastructure</span>
                <span class="text-slate-300">/</span>
-               <span class="text-slate-400">Environment</span>
+               <span class="text-slate-600">Environment</span>
             </div>
             <h1 class="text-4xl font-black text-slate-900 uppercase tracking-tighter">System Configuration</h1>
-            <p class="text-slate-500 font-medium mt-1">Configure core node infrastructure, global variables, and automation protocols</p>
+            <p class="text-slate-700 font-medium mt-1">Configure core node infrastructure, global variables, and automation protocols</p>
         </div>
         <button class="px-8 py-4 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-black flex items-center gap-3 shadow-xl shadow-violet-600/20 transition-all uppercase tracking-widest text-xs active:scale-95">
             <Save size={18} /> Apply Global Node Changes
@@ -44,7 +44,7 @@ import {
                 { label: 'Alerting & SIEM', icon: Bell, active: false },
                 { label: 'Developer SDK', icon: Code2, active: false },
             ].map(item => (
-                <div class={`flex items-center gap-5 px-8 py-5 rounded-[2rem] cursor-pointer transition-all border shadow-sm ${item.active ? 'bg-violet-600 border-violet-500 text-white shadow-xl shadow-violet-600/20 active:scale-95' : 'bg-white border-slate-200 text-slate-400 hover:bg-white hover:text-slate-900 hover:border-violet-500/20'}`}>
+                <div class={`flex items-center gap-5 px-8 py-5 rounded-[2rem] cursor-pointer transition-all border shadow-sm ${item.active ? 'bg-violet-600 border-violet-500 text-white shadow-xl shadow-violet-600/20 active:scale-95' : 'bg-white border-slate-200 text-slate-600 hover:bg-white hover:text-slate-900 hover:border-violet-500/20'}`}>
                     <item.icon size={22} class={item.active ? 'text-white' : ''} />
                     <span class="text-[11px] font-black uppercase tracking-widest">{item.label}</span>
                 </div>
@@ -59,17 +59,17 @@ import {
                     </div>
                     <div>
                         <h3 class="text-2xl font-black text-slate-900 uppercase tracking-tighter">Global Protocol Environment</h3>
-                        <p class="text-slate-500 text-sm font-medium">Standardize the core operating environment for all localized BPA units.</p>
+                        <p class="text-slate-700 text-sm font-medium">Standardize the core operating environment for all localized BPA units.</p>
                     </div>
                  </div>
 
                  <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div class="space-y-4">
-                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-2">System Broadcast Title</label>
+                        <label class="text-[10px] font-black text-slate-600 uppercase tracking-widest pl-2">System Broadcast Title</label>
                         <input type="text" value="BPA PREVIEW v2.0" class="w-full bg-white border border-slate-200 rounded-2xl px-6 py-4 text-slate-900 font-black text-sm focus:outline-none focus:border-violet-500 focus:bg-white transition-all font-mono uppercase tracking-tight shadow-inner" />
                     </div>
                     <div class="space-y-4">
-                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-2">Primary Node Region</label>
+                        <label class="text-[10px] font-black text-slate-600 uppercase tracking-widest pl-2">Primary Node Region</label>
                         <div class="relative group">
                             <select class="w-full bg-white border border-slate-200 rounded-2xl px-6 py-4 text-slate-900 font-black text-sm focus:outline-none focus:border-violet-500 focus:bg-white transition-all appearance-none cursor-pointer uppercase tracking-tight shadow-inner">
                                 <option>North America (East-1)</option>
@@ -82,7 +82,7 @@ import {
                  </div>
 
                  <div class="space-y-4 pt-12 border-t border-slate-50">
-                    <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-2 mb-6">Security & Synchronization</h4>
+                    <h4 class="text-[10px] font-black text-slate-600 uppercase tracking-widest pl-2 mb-6">Security & Synchronization</h4>
                     <div class="flex justify-between items-center bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all group">
                         <div class="flex items-center gap-6">
                             <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 border border-emerald-100 group-hover:scale-110 transition-transform">
@@ -90,7 +90,7 @@ import {
                             </div>
                             <div>
                                 <h4 class="text-sm font-black text-slate-900 uppercase tracking-tight">Auto-Sync Data Lake</h4>
-                                <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest leading-none mt-1.5">Synchronize workflow state across global nodes every 120ms.</p>
+                                <p class="text-[10px] text-slate-600 font-black uppercase tracking-widest leading-none mt-1.5">Synchronize workflow state across global nodes every 120ms.</p>
                             </div>
                         </div>
                         <div class="w-14 h-8 bg-violet-600 rounded-full relative cursor-pointer shadow-lg shadow-violet-600/20 transition-all">
@@ -105,7 +105,7 @@ import {
                             </div>
                             <div>
                                 <h4 class="text-sm font-black text-slate-900 uppercase tracking-tight">Heavy Encryption Mode</h4>
-                                <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest leading-none mt-1.5">Activate 4096-bit AES encryption for all cross-talk.</p>
+                                <p class="text-[10px] text-slate-600 font-black uppercase tracking-widest leading-none mt-1.5">Activate 4096-bit AES encryption for all cross-talk.</p>
                             </div>
                         </div>
                         <div class="w-14 h-8 bg-slate-100 rounded-full relative cursor-pointer transition-all border border-slate-300">
@@ -120,7 +120,7 @@ import {
                         Purge Transient Data
                     </button>
                     <div class="flex gap-4">
-                        <button class="px-8 py-4 bg-white text-slate-400 rounded-2xl font-black uppercase tracking-widest text-[10px] border border-slate-200 hover:text-slate-900 hover:bg-white transition-all shadow-sm">Reset Defaults</button>
+                        <button class="px-8 py-4 bg-white text-slate-600 rounded-2xl font-black uppercase tracking-widest text-[10px] border border-slate-200 hover:text-slate-900 hover:bg-white transition-all shadow-sm">Reset Defaults</button>
                         <button class="px-8 py-4 bg-white text-white rounded-2xl font-black uppercase tracking-widest text-[10px] shadow-xl shadow-slate-900/10 hover:bg-black transition-all active:scale-95">Download Backup (.bsf)</button>
                     </div>
                  </div>
@@ -129,6 +129,7 @@ import {
     </div>
   </div>
 </DashboardLayout>
+
 
 
 
