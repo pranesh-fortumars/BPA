@@ -43,7 +43,17 @@ const adminItems = [
 
 export const Sidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [activeItem, setActiveItem] = useState('Dashboard');
+  
+  // Dynamically determine active item from URL path
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+  
+  const getActiveItem = () => {
+    const allItems = [...menuItems, ...analyticItems, ...adminItems];
+    const match = allItems.find(item => currentPath.startsWith(item.path || ''));
+    return match ? match.label : 'Dashboard';
+  };
+
+  const activeItem = getActiveItem();
 
   const containerVariants = {
     expanded: { width: '280px' },
@@ -96,7 +106,6 @@ export const Sidebar = () => {
                 {...item}
                 isActive={activeItem === item.label}
                 isCollapsed={isCollapsed}
-                onClick={() => setActiveItem(item.label)}
               />
             ))}
           </div>
@@ -111,7 +120,6 @@ export const Sidebar = () => {
                 {...item}
                 isActive={activeItem === item.label}
                 isCollapsed={isCollapsed}
-                onClick={() => setActiveItem(item.label)}
               />
             ))}
           </div>
@@ -126,7 +134,6 @@ export const Sidebar = () => {
                 {...item}
                 isActive={activeItem === item.label}
                 isCollapsed={isCollapsed}
-                onClick={() => setActiveItem(item.label)}
               />
             ))}
           </div>
@@ -162,7 +169,7 @@ interface SidebarItemProps {
   label: string;
   isActive: boolean;
   isCollapsed: boolean;
-  onClick: () => void;
+  onClick?: () => void;
   color?: string;
   path?: string;
 }

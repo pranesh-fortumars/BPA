@@ -27,7 +27,7 @@ import { Zap, ShieldCheck, Mail, Lock, ArrowRight, Github, Chrome } from 'lucide
                        type="email" 
                        placeholder="name@organization.com" 
                        required
-                       className="w-full pl-12 pr-4 py-4 bg-slate-950/50 border border-slate-800 rounded-2xl text-white focus:outline-none focus:border-indigo-500/50 transition-all font-medium" 
+                       className="w-full pl-12 pr-4 py-4 bg-slate-900 border border-slate-800 rounded-2xl text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50 transition-all font-medium selection:bg-indigo-500/30" 
                     />
                  </div>
               </div>
@@ -40,7 +40,7 @@ import { Zap, ShieldCheck, Mail, Lock, ArrowRight, Github, Chrome } from 'lucide
                        type="password" 
                        placeholder="••••••••" 
                        required
-                       className="w-full pl-12 pr-4 py-4 bg-slate-950/50 border border-slate-800 rounded-2xl text-white focus:outline-none focus:border-indigo-500/50 transition-all font-medium" 
+                       className="w-full pl-12 pr-4 py-4 bg-slate-900 border border-slate-800 rounded-2xl text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50 transition-all font-medium selection:bg-indigo-500/30" 
                     />
                  </div>
               </div>
@@ -59,7 +59,7 @@ import { Zap, ShieldCheck, Mail, Lock, ArrowRight, Github, Chrome } from 'lucide
 
            <div class="relative my-8">
               <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-800"></div></div>
-              <div class="relative flex justify-center uppercase text-[10px] font-black bg-slate-900 px-4 text-slate-600 tracking-widest">Or SSO Provider</div>
+              <div class="relative flex justify-center uppercase text-[10px] font-black bg-slate-900 px-4 text-slate-500 tracking-widest">Integrated SSO Architecture</div>
            </div>
 
            <div class="grid grid-cols-2 gap-4">
@@ -72,9 +72,21 @@ import { Zap, ShieldCheck, Mail, Lock, ArrowRight, Github, Chrome } from 'lucide
            </div>
         </div>
 
-        <p class="text-center mt-10 text-slate-600 text-xs font-bold">
+        <p class="text-center mt-12 text-slate-600 text-[10px] font-black uppercase tracking-widest">
            © 2026 BPA Intelligence Systems. Secure RSA-4096 Encrypted Session.
         </p>
      </div>
   </div>
 </MainLayout>
+
+<style is:global>
+   /* Force Autocomplete Styling */
+   input:-webkit-autofill,
+   input:-webkit-autofill:hover, 
+   input:-webkit-autofill:focus, 
+   input:-webkit-autofill:active{
+       -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+       -webkit-text-fill-color: white !important;
+       transition: background-color 5000s ease-in-out 0s;
+   }
+</style>

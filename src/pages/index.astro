@@ -67,22 +67,50 @@ import {
         </div>
       </div>
 
-      <!-- Hero Visuals -->
-      <div class="mt-20 relative group">
-        <div class="absolute inset-0 bg-indigo-600/20 blur-[100px] rounded-full scale-75 group-hover:scale-95 transition-transform duration-1000"></div>
-        <div class="relative rounded-3xl border border-white/10 bg-slate-900 overflow-hidden shadow-[0_0_100px_rgba(79,70,229,0.15)]">
-           <img 
-              src="/dashboard-preview.png" 
-              alt="BPA PRO Enterprise Dashboard Preview" 
-              class="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
-           />
-           <div class="absolute inset-0 flex items-center justify-center bg-slate-950/40 backdrop-blur-[2px]">
-              <div class="p-8 rounded-2xl bg-slate-900/90 border border-indigo-500/30 shadow-2xl shadow-indigo-600/20 flex flex-col items-center">
-                 <div class="w-16 h-16 rounded-full bg-indigo-600 flex items-center justify-center mb-4">
-                    <BrainCircuit size={32} className="text-white" />
+      <!-- Hero Logic Visual (CSS Based) -->
+      <div class="mt-24 relative group max-w-5xl mx-auto">
+        <div class="absolute inset-0 bg-indigo-600/15 blur-[120px] rounded-full scale-90 group-hover:scale-100 transition-transform duration-1000"></div>
+        <div class="relative rounded-3xl border border-white/10 bg-slate-900/40 backdrop-blur-3xl overflow-hidden shadow-[0_0_100px_rgba(79,70,229,0.2)] p-12 lg:p-20">
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div class="space-y-8">
+                 <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-black uppercase tracking-widest">
+                    <ShieldCheck size={14} /> Global Infrastructure Health
                  </div>
-                 <p class="text-white font-bold text-lg mb-2">Platform Virtualization</p>
-                 <p class="text-slate-400 text-sm max-w-xs text-center">Simulating enterprise workflow load for real-time optimization modeling.</p>
+                 <h2 class="text-4xl font-black text-white uppercase tracking-tighter leading-none">Sub-second <br/> Orchestration.</h2>
+                 <p class="text-slate-500 text-lg font-medium leading-relaxed">Our neural engine handles complex multi-layer approval chains with 99.98% audit purity across global nodes.</p>
+                 <div class="flex gap-4">
+                    {[1, 2, 3, 4].map(i => (
+                        <div class="p-4 rounded-xl bg-slate-950 border border-white/5 flex flex-col gap-2 flex-1">
+                           <div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+                              <div class="h-full bg-indigo-500 animate-pulse" style={{ width: `${60 + i * 10}%` }}></div>
+                           </div>
+                           <span class="text-[9px] font-black text-slate-600 uppercase">Sector {i}</span>
+                        </div>
+                    ))}
+                 </div>
+              </div>
+              <div class="relative">
+                 <div class="w-full aspect-square md:aspect-video rounded-3xl bg-slate-950 border border-white/5 shadow-2xl relative overflow-hidden group">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-32 h-32 bg-indigo-600/20 rounded-full blur-3xl animate-pulse"></div>
+                    </div>
+                    <div class="absolute inset-0 p-10 flex flex-col justify-between">
+                       <div class="space-y-4">
+                          <div class="h-1 bg-white/10 w-full rounded"></div>
+                          <div class="h-1 bg-white/10 w-2/3 rounded"></div>
+                          <div class="h-1 bg-indigo-500/30 w-3/4 rounded shadow-[0_0_10px_#6366f1]"></div>
+                       </div>
+                       <div class="flex justify-between items-end">
+                          <div class="w-16 h-16 bg-slate-900 border border-white/10 rounded-2xl flex items-center justify-center">
+                             <BrainCircuit size={32} className="text-indigo-400" />
+                          </div>
+                          <div class="text-right">
+                             <p class="text-white font-black text-2xl">BPA_CORE_v4</p>
+                             <p class="text-indigo-500 text-[10px] font-black uppercase tracking-widest">Neural Cluster Active</p>
+                          </div>
+                       </div>
+                    </div>
+                 </div>
               </div>
            </div>
         </div>
