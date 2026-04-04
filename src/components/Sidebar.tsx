@@ -65,12 +65,12 @@ export const Sidebar = () => {
       initial="expanded"
       animate={isCollapsed ? "collapsed" : "expanded"}
       variants={containerVariants}
-      className="fixed left-0 top-0 h-screen bg-slate-900 border-r border-slate-800 text-slate-300 flex flex-col z-50 transition-all duration-300 ease-in-out shadow-2xl"
+      className="fixed left-0 top-0 h-screen bg-white border-r border-slate-200 text-slate-600 flex flex-col z-50 transition-all duration-300 ease-in-out shadow-lg"
     >
       {/* Brand area */}
-      <div className="h-20 flex items-center px-6 relative border-b border-slate-800/50">
+      <div className="h-20 flex items-center px-6 relative border-b border-slate-100">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20 flex-shrink-0">
+          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/20 flex-shrink-0">
             <Zap className="text-white w-6 h-6 fill-current" />
           </div>
           <AnimatePresence>
@@ -79,9 +79,9 @@ export const Sidebar = () => {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -10 }}
-                className="font-bold text-xl tracking-tight text-white whitespace-nowrap"
+                className="font-bold text-xl tracking-tight text-slate-900 whitespace-nowrap"
               >
-                BPA <span className="text-indigo-400">PRO</span>
+                BPA <span className="text-indigo-600">PRO</span>
               </motion.span>
             )}
           </AnimatePresence>
@@ -89,7 +89,7 @@ export const Sidebar = () => {
         
         <button 
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-7 w-6 h-6 bg-indigo-600 rounded-full flex items-center justify-center text-white border border-slate-900 shadow-lg hover:bg-indigo-500 transition-colors z-50"
+          className="absolute -right-3 top-7 w-6 h-6 bg-white rounded-full flex items-center justify-center text-slate-400 border border-slate-200 shadow-md hover:text-indigo-600 transition-colors z-50"
         >
           {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
         </button>
@@ -98,7 +98,7 @@ export const Sidebar = () => {
       {/* Main navigation */}
       <div className="flex-1 py-8 overflow-y-auto custom-scrollbar px-4 space-y-2">
         <div className="mb-4">
-          {!isCollapsed && <p className="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Workspace</p>}
+          {!isCollapsed && <p className="px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Workspace</p>}
           <div className="space-y-1">
             {menuItems.map((item) => (
               <SidebarItem 
@@ -111,8 +111,8 @@ export const Sidebar = () => {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-800/50 mt-4">
-          {!isCollapsed && <p className="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Intelligence</p>}
+        <div className="pt-4 border-t border-slate-100 mt-4">
+          {!isCollapsed && <p className="px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Intelligence</p>}
           <div className="space-y-1">
             {analyticItems.map((item) => (
               <SidebarItem 
@@ -125,8 +125,8 @@ export const Sidebar = () => {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-800/50 mt-4">
-          {!isCollapsed && <p className="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Governance</p>}
+        <div className="pt-4 border-t border-slate-100 mt-4">
+          {!isCollapsed && <p className="px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Governance</p>}
           <div className="space-y-1">
             {adminItems.map((item) => (
               <SidebarItem 
@@ -141,22 +141,22 @@ export const Sidebar = () => {
       </div>
 
       {/* User profile & Footer */}
-      <div className="p-4 border-t border-slate-800/50">
-        <div className={`flex items-center gap-3 p-2 rounded-xl transition-colors hover:bg-slate-800/50 cursor-pointer ${isCollapsed ? 'justify-center' : ''}`}>
-          <div className="w-10 h-10 rounded-full border-2 border-indigo-500/30 overflow-hidden bg-slate-800 flex-shrink-0">
+      <div className="p-4 border-t border-slate-100">
+        <div className={`flex items-center gap-3 p-2 rounded-xl transition-colors hover:bg-slate-50 cursor-pointer ${isCollapsed ? 'justify-center' : ''}`}>
+          <div className="w-10 h-10 rounded-full border-2 border-indigo-500/10 overflow-hidden bg-slate-100 flex-shrink-0">
              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
           </div>
           {!isCollapsed && (
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-white truncate">Praneeth Kumar</p>
-              <p className="text-xs text-slate-500 truncate">HQ Admin</p>
+              <p className="text-sm font-bold text-slate-900 truncate">Praneeth Kumar</p>
+              <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest truncate">HQ Admin</p>
             </div>
           )}
         </div>
         {!isCollapsed && (
-          <button className="w-full mt-4 flex items-center justify-center gap-2 p-3 rounded-lg text-slate-400 hover:text-white hover:bg-red-500/10 hover:border-red-500/30 border border-transparent transition-all">
+          <button className="w-full mt-4 flex items-center justify-center gap-2 p-3 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent transition-all">
             <LogOut size={18} />
-            <span className="text-sm font-medium">Log out</span>
+            <span className="text-sm font-bold">Log out</span>
           </button>
         )}
       </div>
@@ -174,35 +174,29 @@ interface SidebarItemProps {
   path?: string;
 }
 
-const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, onClick, color = "", path = "#" }: SidebarItemProps) => {
+const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, color = "", path = "#" }: SidebarItemProps) => {
   return (
     <a
       href={path}
-      onClick={onClick}
       className={`
         group relative flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-all duration-200
-        ${isActive ? 'bg-indigo-600/10 text-white shadow-[0_0_15px_rgba(79,70,229,0.1)] border border-indigo-500/30' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent'}
+        ${isActive ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/20' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/80'}
         ${isCollapsed ? 'justify-center' : ''}
       `}
     >
-      <Icon size={22} className={`${isActive ? color || 'text-indigo-400' : 'group-hover:text-slate-200'} transition-colors`} />
+      <Icon size={20} className={`${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-900'} transition-colors duration-200`} />
       
       {!isCollapsed && (
-        <span className="text-sm font-medium whitespace-nowrap overflow-hidden text-ellipsis">
+        <span className={`text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis`}>
           {label}
         </span>
       )}
 
       {/* Tooltip for collapsed view */}
       {isCollapsed && (
-        <div className="absolute left-full ml-6 px-3 py-1.5 bg-slate-800 text-white rounded-md text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl border border-slate-700 whitespace-nowrap z-50">
+        <div className="absolute left-full ml-6 px-3 py-1.5 bg-slate-900 text-white rounded-md text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl whitespace-nowrap z-50">
           {label}
         </div>
-      )}
-
-      {/* Active Indicator */}
-      {isActive && (
-        <div className="absolute right-3 w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_#6366f1]"></div>
       )}
     </a>
   );

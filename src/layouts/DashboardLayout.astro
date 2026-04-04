@@ -12,16 +12,16 @@ const { title, activeDept } = Astro.props;
 ---
 
 <MainLayout title={title}>
-  <div class="flex min-h-screen bg-slate-950">
+  <div class="flex min-h-screen bg-[#f3f4f6]">
     <Sidebar client:load />
     
     <div class="flex-1 transition-all duration-300 ml-[280px]">
       <!-- Topbar -->
-      <header class="h-20 flex items-center justify-between px-8 bg-slate-950/20 backdrop-blur-md border-b border-slate-800/50 sticky top-0 z-40">
+      <header class="h-20 flex items-center justify-between px-8 bg-white/70 backdrop-blur-3xl border-b border-slate-200/50 sticky top-0 z-40 shadow-sm">
         <div class="flex items-center gap-4">
-          <h2 class="text-xl font-semibold text-slate-100">{title}</h2>
+          <h2 class="text-xl font-black text-slate-900 uppercase tracking-tighter">{title}</h2>
           {activeDept && (
-            <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-medium border border-indigo-500/20">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase tracking-widest border border-indigo-100">
               {activeDept}
             </span>
           )}
@@ -29,32 +29,32 @@ const { title, activeDept } = Astro.props;
         
         <div class="flex items-center gap-6">
           <!-- Search Bar -->
-          <div class="hidden lg:flex items-center px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl focus-within:border-indigo-500/50 transition-all w-80">
-            <Search className="text-slate-500 w-4 h-4 mr-2" />
+          <div class="hidden lg:flex items-center px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus-within:border-indigo-500/50 focus-within:bg-white transition-all w-80 shadow-inner">
+            <Search className="text-slate-400 w-4 h-4 mr-3" />
             <input 
               type="text" 
               placeholder="Search workflows, tasks..." 
-              class="bg-transparent border-none focus:outline-none text-sm text-slate-200 placeholder-slate-500 w-full"
+              class="bg-transparent border-none focus:outline-none text-xs font-black uppercase tracking-widest text-slate-900 placeholder-slate-400 w-full"
             />
           </div>
 
-          <div class="flex items-center gap-3">
-             <button class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-all relative">
+          <div class="flex items-center gap-2">
+             <button class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-50 transition-all relative">
                 <Bell size={18} />
-                <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-rose-500 border-2 border-slate-900"></span>
+                <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-rose-500 border-2 border-white shadow-[0_0_8px_#f43f5e]"></span>
              </button>
-             <button class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-all">
+             <button class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-50 transition-all">
                 <MessageSquare size={18} />
              </button>
           </div>
           
-          <div class="flex items-center gap-3 border-l border-slate-800 pl-6 ml-3">
+          <div class="flex items-center gap-3 border-l border-slate-200 pl-6 ml-3">
              <div class="text-right hidden sm:block">
-                <p class="text-sm font-medium text-slate-200">Praneeth Kumar</p>
-                <p class="text-xs text-slate-500">Super Admin</p>
+                <p class="text-[10px] font-black text-slate-900 uppercase tracking-widest leading-none mb-1">Praneeth Kumar</p>
+                <p class="text-[9px] text-slate-400 font-black uppercase tracking-widest leading-none">Super Admin</p>
              </div>
-             <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
-                <User size={20} />
+             <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-lg shadow-slate-900/10">
+                <User size={18} />
              </div>
           </div>
         </div>
