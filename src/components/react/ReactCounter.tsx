@@ -19,3 +19,4 @@ export function Counter({ children }: { children?: ReactNode }) {
 		</>
 	);
 }
+

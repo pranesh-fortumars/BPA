@@ -85,7 +85,7 @@ export const Sidebar = () => {
       <div className="h-20 flex items-center px-6 relative border-b border-slate-50">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-violet-600 rounded-xl flex items-center justify-center shadow-lg shadow-violet-600/20 flex-shrink-0">
-            <Zap className="text-white w-6 h-6 fill-current" />
+            <Zap className="text-slate-900 w-6 h-6 fill-current" />
           </div>
           <AnimatePresence>
             {!isCollapsed && (
@@ -198,24 +198,26 @@ const SidebarItem = ({ icon: Icon, label, isActive, isCollapsed, color = "", pat
         ${isCollapsed ? 'justify-center' : ''}
       `}
     >
-      <Icon size={20} className={`${isActive ? 'text-white' : 'text-slate-600 group-hover:text-slate-900'} transition-colors duration-200`} />
+      <Icon size={20} className={`${isActive ? 'text-slate-900' : 'text-slate-600 group-hover:text-slate-900'} transition-colors duration-200`} />
       
       {!isCollapsed && (
-        <span className={`text-[15px] font-bold whitespace-nowrap overflow-hidden text-ellipsis ${isActive ? 'text-white' : 'text-slate-900 group-hover:text-violet-600'}`}>
+        <span className={`text-[15px] font-bold whitespace-nowrap overflow-hidden text-ellipsis ${isActive ? 'text-slate-900' : 'text-slate-900 group-hover:text-violet-600'}`}>
           {label}
         </span>
       )}
 
       {/* Tooltip for collapsed view */}
       {isCollapsed && (
-        <div className="absolute left-full ml-6 px-4 py-2 bg-slate-900 text-white rounded-lg text-[11px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl shadow-slate-900/20 whitespace-nowrap z-50">
-          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-slate-900 rotate-45"></div>
+        <div className="absolute left-full ml-6 px-4 py-2 bg-white text-white rounded-lg text-[11px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-2xl shadow-slate-900/20 whitespace-nowrap z-50">
+          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-white rotate-45"></div>
           {label}
         </div>
       )}
     </a>
   );
 };
+
+
 
 
 

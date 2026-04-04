@@ -222,7 +222,7 @@ export const TasksView = () => {
          <div className="absolute top-0 right-0 w-64 h-64 bg-violet-600/5 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
          <div className="flex gap-8 items-center relative z-10">
             <div className="w-20 h-20 rounded-[28px] bg-violet-600 flex items-center justify-center shadow-2xl shadow-violet-600/30">
-               <ShieldAlert size={36} className="text-white" />
+               <ShieldAlert size={36} className="text-slate-900" />
             </div>
             <div>
                <h3 className="text-2xl font-black text-slate-900 mb-1 uppercase tracking-tighter">Neural Optimization Active</h3>
@@ -236,6 +236,8 @@ export const TasksView = () => {
     </div>
   );
 };
+
+
 
 
 

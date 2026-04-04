@@ -20,3 +20,4 @@ export function PreactCounter({ children }: { children?: ComponentChildren }) {
 		</>
 	);
 }
+
